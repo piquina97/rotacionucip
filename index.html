@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rotación UCI Pediátrica · Hospital de San José</title>
+<meta name="description" content="Ruta de lectura de la rotación por la UCI Pediátrica del Hospital de San José: lecturas por semana, núcleo de gases, ventilación, choque y monitoría. Menos es más.">
+<meta property="og:title" content="Rotación UCI Pediátrica · Hospital de San José">
+<meta property="og:description" content="La ruta de lectura de tu rotación por la UCIP, estación por estación. Menos es más.">
+<meta property="og:image" content="img/ucip-familia.webp">
+<meta name="theme-color" content="#201748">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="img/icono.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-work: a teaching tool for residents, clear and inviting, never loud
+   IDEA the rotation as a transit line: each week/block is a station you clear by reading
+   PICTURE the route line in the blue band, stations fill as the resident ticks readings
+   COLOUR oxford blue band, white panels, magenta for progress and what matters
+   TYPE Red Hat Display + Red Hat Text
+   LAYOUT band with title, program switch and route; below, stations as sections; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0e1530,#e8ecf7);--soft:light-dark(#5a6382,#9aa4c3);--line:light-dark(#dfe3ee,#1d2a4f);--panel:light-dark(#f4f6fb,#0d1a3d);--blue:#201748;--mag:#e0115f;--mag2:light-dark(#c20d52,#ff4f8e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+a{color:var(--mag2)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.top{background:var(--blue);color:#fff}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.ill{display:block;width:min(240px,70%);height:auto;margin:0 0 10px auto}
+@media(max-width:700px){.ill{display:none}}
+.logobar{background:#fff;padding:10px max(5vw,16px);border-bottom:4px solid #f8d056}.logobar .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}.logobar p{margin:0;text-align:right;color:#201748;font:700 15px/1.3 "Red Hat Display",sans-serif;letter-spacing:.04em;text-transform:uppercase}.logobar p span{display:block;font:500 14px "Red Hat Text",sans-serif;letter-spacing:0;text-transform:none;color:#5a5680}@media(max-width:620px){.logobar p{display:none}}.logobar img{display:block;height:clamp(84px,11vw,132px);width:auto}
+.motto{margin:0 0 18px auto;max-width:300px;text-align:right}.count .motto b{display:block;font:800 22px/1.1 "Red Hat Display",sans-serif;color:#fff}.count .motto span{display:block;color:#c9c3ea;font-size:14px;margin-top:4px}
+@media(max-width:720px){.motto{text-align:left;margin-left:0}}
+.hlogo{display:inline-block;background:#fff;border-radius:14px;padding:4px 14px 4px 6px;margin-bottom:clamp(14px,2vw,26px);box-shadow:0 0 0 3px #f8d056}.hlogo img{display:block;height:clamp(64px,6.6vw,112px);width:auto}
+.hero{position:relative;background:#201748;color:#fff;overflow:hidden;min-height:clamp(440px,40vw,600px);display:flex;align-items:center}.hero-media{position:absolute;top:0;right:0;bottom:0;aspect-ratio:3/2;max-width:78%}.hero-art{width:100%;height:100%;object-fit:cover;object-position:right center;display:block}.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#201748 0%,rgba(32,23,72,.92) 14%,rgba(32,23,72,.55) 30%,rgba(32,23,72,0) 48%),linear-gradient(0deg,rgba(32,23,72,.55) 0%,rgba(32,23,72,0) 22%)}.hero-txt{position:relative;z-index:1;padding:clamp(24px,4vw,56px) 0 clamp(24px,4vw,56px) max(5vw,16px);max-width:min(40%,520px)}.hero h2{font-size:clamp(28px,3.6vw,60px);font-weight:800}.hero .hm{margin:10px 0 0;color:#f8d056;font:700 clamp(20px,2.4vw,38px)/1.1 "Red Hat Display",sans-serif}.hero-txt p:not(.hm){margin:14px 0 0;color:#e0ddf4;font-size:clamp(15px,1.5vw,22px);max-width:30ch}
+@media(max-width:760px){.hero{display:flex;flex-direction:column-reverse;align-items:stretch;min-height:0}.hero-media{position:relative;width:100%;max-width:none;aspect-ratio:3/2}.hero-media::after{background:linear-gradient(180deg,#201748 0%,rgba(32,23,72,0) 28%),linear-gradient(0deg,#201748 0%,rgba(32,23,72,0) 18%)}.hero-txt{max-width:none;padding:28px 16px 4px}}
+.top{border-top:1px solid #3b3178}
+.hcta{display:inline-flex;align-items:center;gap:8px;margin-top:clamp(10px,1.4vw,20px);min-height:44px;padding:10px 18px;border-radius:24px;background:#f8d056;color:#201748;font:700 16px "Red Hat Display",sans-serif;text-decoration:none}.hcta:hover{background:#ffe08a}
+.curso{background:#f8d056;color:#201748}.curso .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.curso .ck{font:600 14px "Red Hat Text",sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.curso h2{font-size:clamp(30px,4vw,48px);font-weight:800}.curso p{margin:12px 0 0;max-width:60ch;font-size:17px}
+.cbtn{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.cbtn a{min-height:46px;display:inline-flex;align-items:center;padding:10px 20px;border-radius:24px;font:700 16px "Red Hat Display",sans-serif;text-decoration:none}
+.cbtn .b1{background:#201748;color:#fff}.cbtn .b1:hover{background:#3b3178}.cbtn .b2{border:2px solid #201748;color:#201748}.cbtn .b2:hover{background:#201748;color:#fff}
+.cl{list-style:none;margin:0;padding:0;display:grid;gap:14px}.cl li{background:#fff;border-radius:12px;padding:14px 16px}.cl b{display:block;font:700 17px "Red Hat Display",sans-serif}.cl span{display:block;color:#4a4670;font-size:15px;margin-top:2px}
+.curso a:focus-visible,.hcta:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+@media(max-width:720px){.curso .wrap{grid-template-columns:minmax(0,1fr)}}
+.hor{margin:10px 0 0;color:#f8d056;font:600 15px "Red Hat Text",sans-serif}
+.lo{margin:0 0 18px;padding:14px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}.lo h3{font:700 15px "Red Hat Display",sans-serif;margin:0 0 8px}.lo ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.lo li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start}.lo input{width:20px;height:20px;margin:2px 0 0;accent-color:#1a8a4a;cursor:pointer}.lo li.ok label{color:var(--soft)}
+.menos{background:var(--bg);border-bottom:1px solid var(--line)}.menos .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}.menos h2{font-size:clamp(30px,4vw,48px);font-weight:800;color:var(--mag2)}.menos .mmi p{font-size:18px;margin:12px 0 0;max-width:46ch}
+.mml{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:mm}.mml li{counter-increment:mm;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px}.mml li::before{content:counter(mm);width:34px;height:34px;border-radius:50%;background:#201748;color:#f8d056;display:grid;place-items:center;font:800 16px "Red Hat Display",sans-serif}.mml b{display:block;font:700 17px "Red Hat Display",sans-serif}.mml span{color:var(--soft)}.mml a{font-weight:600}
+.cgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;margin-top:18px}.cstat{list-style:none;margin:0;padding:0;display:grid;gap:10px;align-content:start}.cstat li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px}.cstat b{display:block;font:800 28px "Red Hat Display",sans-serif;color:var(--mag2)}
+.refl{display:grid;gap:6px}.refl label{font-weight:600;margin-top:8px}.refl textarea{font:16px "Red Hat Text",sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}.refl button{justify-self:start;margin-top:12px;min-height:46px;padding:10px 20px;border-radius:24px;border:0;background:#201748;color:#fff;font:700 16px "Red Hat Display",sans-serif;cursor:pointer}
+.mid{margin-top:12px;padding:10px 14px;border-radius:10px;background:#f8d056;color:#201748;font-size:14px}.mid a{color:#201748;font-weight:700}
+@media(max-width:720px){.menos .wrap,.cgrid{grid-template-columns:minmax(0,1fr)}}
+.kicker{color:#c9c3ea;font-size:15px;margin-bottom:10px}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800;text-wrap:balance}
+.lead{color:#e0ddf4;max-width:58ch;margin:14px 0 0}
+.count{text-align:right}
+.count b{display:block;font:800 clamp(44px,7vw,76px)/1 "Red Hat Display",sans-serif;color:#fff}
+.count span{color:#c9c3ea}
+.ini{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:flex-end;margin-top:16px;color:#c9c3ea;font-size:14px}.ini input{font:15px "Red Hat Text",sans-serif;min-height:40px;padding:6px 10px;border-radius:10px;border:1.5px solid #4f4596;background:#2a2160;color:#fff;color-scheme:dark}.ini button{min-height:40px;padding:6px 16px;border-radius:20px;border:0;background:#f8d056;color:#201748;font:700 15px "Red Hat Display",sans-serif;cursor:pointer}
+.st.now .dot{outline:3px solid #f8d056;outline-offset:3px}.nowb{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:12px;background:#f8d056;color:#201748;font:700 12px "Red Hat Text",sans-serif;vertical-align:middle}
+@media(max-width:720px){.ini{justify-content:flex-start}}
+.meter{height:10px;background:#2e2563;border-radius:6px;margin-top:12px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--mag);transition:width .5s}
+.prog{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.prog button{font:600 15px "Red Hat Text",sans-serif;min-height:44px;padding:8px 16px;border-radius:24px;border:1.5px solid #4f4596;background:transparent;color:#fff;cursor:pointer}
+.prog button[aria-pressed=true]{background:#fff;color:var(--blue);border-color:#fff}
+.prog button:focus-visible,.chip:focus-visible,.st:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.route{margin-top:30px;overflow-x:auto;padding-bottom:6px}
+.line{display:flex;position:relative;min-width:max-content}
+.line::before{content:"";position:absolute;left:28px;right:28px;top:27px;height:6px;background:#3b3178;border-radius:3px}
+.st{position:relative;width:112px;flex:none;text-align:center;background:none;border:0;color:#fff;cursor:pointer;padding:0 4px;font:inherit}
+.dot{width:60px;height:60px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:conic-gradient(var(--mag) calc(var(--p)*1%),#3b3178 0);position:relative}
+.dot::after{content:attr(data-n);position:absolute;inset:7px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font:700 15px "Red Hat Display",sans-serif}
+.st.done .dot::after{background:var(--mag)}
+.st small{display:block;margin-top:8px;font-size:13px;line-height:1.25;color:#e0ddf4}
+.sub{background:var(--panel);border-bottom:1px solid var(--line)}
+.sub .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.sub h2{font-size:22px;margin-bottom:8px}
+.obj{margin:0;padding-left:20px}.objd summary{cursor:pointer;list-style:none}.objd summary::-webkit-details-marker{display:none}.objd summary h2::after{content:" +";color:var(--mag2)}.objd[open] summary h2::after{content:" −"}
+.obj li{margin:3px 0}
+.src{color:var(--soft);font-size:13px;margin-top:10px}
+.how{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.how li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px}
+.how b{font:700 15px "Red Hat Display",sans-serif;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center}
+:root[data-theme=dark] .how b{background:#3b3178}
+section.block{border-top:1px solid var(--line)}
+.bh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:start;margin-bottom:18px}
+.num{font:800 clamp(34px,5vw,48px)/1 "Red Hat Display",sans-serif;color:var(--mag2)}
+.bh h2{font-size:clamp(24px,3vw,32px)}
+.bh p{margin:6px 0 0;color:var(--soft);max-width:70ch}
+.nuc{background:var(--panel)}
+.nl{font:600 14px "Red Hat Text",sans-serif;color:var(--mag2);margin-bottom:4px}
+.bp{font:600 15px "Red Hat Display",sans-serif;color:var(--soft);white-space:nowrap;padding-top:6px}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.it{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.it.read{background:var(--panel)}
+.it.read h4{text-decoration:line-through;text-decoration-color:var(--mag);text-decoration-thickness:2px}
+.it input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--mag);cursor:pointer}
+.it.imp{border-color:var(--mag);box-shadow:inset 4px 0 0 var(--mag)}.impb{font:700 12px "Red Hat Text",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mag2);margin-bottom:4px}
+.it h4{margin:0;font:600 16px/1.3 "Red Hat Display",sans-serif}
+.it p{margin:4px 0 6px;font-size:15px;color:var(--soft)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);align-items:center}
+.tag{background:var(--panel);border:1px solid var(--line);padding:1px 8px;border-radius:10px;white-space:nowrap}
+.meta a{font-weight:600;text-decoration:none}
+.meta a.ab{margin-left:auto;padding:6px 14px;border-radius:16px;background:var(--mag);color:#fff;min-height:32px;display:inline-flex;align-items:center}
+.meta a:hover{text-decoration:underline}
+.cp{background:none;border:0;color:var(--soft);font:inherit;font-size:13px;cursor:pointer;padding:6px 0;text-decoration:underline}
+details.more{margin-top:14px}
+details.more summary{cursor:pointer;font-weight:600;color:var(--mag2);min-height:44px;display:flex;align-items:center}
+.finder{background:var(--blue);color:#fff}
+.finder h2{font-size:clamp(26px,3.4vw,36px)}
+.finder p.l{color:#e0ddf4;margin:8px 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 15px "Red Hat Text",sans-serif;min-height:44px;padding:8px 14px;border-radius:22px;border:1.5px solid #4f4596;background:transparent;color:#fff;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--mag);border-color:var(--mag)}
+.fres{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fres .it{background:#fff;color:#0e1530;border:0}
+.fres .it p,.fres .meta{color:#5a6382}
+.fres .tag{background:#f4f6fb;border-color:#dfe3ee}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.cols h2{font-size:24px;margin-bottom:10px}
+.nov{list-style:none;margin:0;padding:0}
+.nov li{padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px}
+.nov b{font:700 15px "Red Hat Display",sans-serif;color:var(--mag2)}.nov a{color:var(--ink);text-decoration:none}.nov a:hover{color:var(--mag2);text-decoration:underline}
+.foot{background:var(--panel);color:var(--soft);font-size:15px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:8px;background:var(--mag);color:#fff;text-decoration:none;font-weight:600}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--blue);color:#fff;padding:10px 16px;border-radius:8px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.sh{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
+.prac{border-top:1px solid var(--line)}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pc{border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--bg)}
+.pc h3{font-size:19px;margin-bottom:10px}
+.h3b{margin-top:18px}
+.pp{margin:0 0 10px;color:var(--soft)}
+.proc{list-style:none;margin:0;padding:0}
+.proc li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.ctr{display:flex;align-items:center;gap:6px}
+.ctr button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:700 18px "Red Hat Display",sans-serif;cursor:pointer}
+.ctr b{min-width:2ch;text-align:center;font:700 18px "Red Hat Display",sans-serif;color:var(--mag2)}
+.qz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.q{border:1px solid var(--line);border-radius:10px;padding:16px}
+.q h4{margin:0 0 4px;font:600 13px "Red Hat Text",sans-serif;color:var(--mag2)}
+.q p.qq{margin:0 0 10px;font-weight:600}
+.q .op{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:15px "Red Hat Text",sans-serif;cursor:pointer}
+.q .op.ok{border-color:#1a8a4a;background:color-mix(in srgb,#1a8a4a 12%,var(--bg))}
+.q .op.no{border-color:var(--mag);background:color-mix(in srgb,var(--mag) 10%,var(--bg))}
+.q .ex{margin-top:8px;font-size:15px;color:var(--soft)}
+.qs{margin-top:14px;font-weight:600}
+@media(max-width:900px){.pg{grid-template-columns:minmax(0,1fr)}.qz{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.items{grid-template-columns:minmax(0,1fr)}.fres{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.top .wrap,.sub .wrap,.cols{grid-template-columns:minmax(0,1fr)}.count{text-align:left}.bh{grid-template-columns:auto minmax(0,1fr)}.nuc{background:var(--panel)}
+.nl{font:600 14px "Red Hat Text",sans-serif;color:var(--mag2);margin-bottom:4px}
+.bp{grid-column:2;padding-top:0}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<section class="hero">
+<div class="hero-media"><img class="hero-art" src="img/ucip-familia.webp" alt="Una médica de la UCI pediátrica conversa con un niño con cánula nasal de alto flujo, acompañado por su mamá y su papá; por la ventana se ven Monserrate y Bogotá" width="1400" height="933"></div>
+<div class="hero-txt"><div class="hlogo"><img src="img/logo-hospital.png" alt="Sociedad de Cirugía de Bogotá, Hospital de San José, Colombia" width="1234" height="479"></div><h2>UCI Pediátrica</h2><p class="hm">Menos es más</p><p>Cuidado intensivo a 2.600 m, con la familia al lado de la cama.</p><a class="hcta" href="https://claude.ai/artifact/8EpBgqynCfB3f6RVaTGuit" target="_blank" rel="noopener">Curso de Fisiología en UCIP <span aria-hidden="true">→</span></a></div>
+</section>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <h1 id="ttl">Tu rotación por la UCIP, estación por estación</h1>
+      <p class="lead" id="lead"></p>
+      <p class="hor" id="hor"></p>
+    </div>
+    <div class="count">
+      <b id="cnt">0/0</b><span id="cntl">imprescindibles leídas: una por estación</span>
+      <div class="meter"><i id="bar"></i></div>
+      <div class="ini"><label for="ini">Empecé la rotación el</label><input type="date" id="ini"><button type="button" id="hoy" hidden>Ir a esta semana</button></div>
+      <div class="mid" id="mid" hidden></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="prog" role="group" aria-label="Programa" id="prog"></div>
+    <div class="route" aria-label="Ruta de la rotación"><div class="line" id="line"></div></div>
+  </div>
+</header>
+
+<section class="band menos" aria-labelledby="mmh">
+  <div class="wrap">
+    <div class="mmi">
+      <h2 id="mmh">Menos es más</h2>
+      <p>En esta unidad cada intervención tiene que ganarse su lugar. El niño crítico no mejora por lo que le agregamos, sino por lo que le hacemos bien y a tiempo. Todo lo que no ayuda, también hace daño.</p>
+    </div>
+    <ol class="mml" id="mml"></ol>
+  </div>
+</section>
+<section class="band curso" aria-labelledby="cuh">
+  <div class="wrap">
+    <div>
+      <div class="ck">Los miércoles, 2:05 p. m. · en vivo y grabado</div>
+      <h2 id="cuh">Curso de Fisiología en UCIP</h2>
+      <p>La clase que comparten los programas de cuidado intensivo pediátrico de Colombia. Cada sesión la prepara un fellow con su profesor, y todo lo que lees en esta ruta se discute ahí con pacientes de verdad. Si estás rotando con nosotros, estás invitado a conectarte.</p>
+      <div class="cbtn"><a class="b1" href="https://claude.ai/artifact/8EpBgqynCfB3f6RVaTGuit" target="_blank" rel="noopener">Ir a la página del curso</a><a class="b2" href="https://www.youtube.com/@CursodefisiologiaenUCIP" target="_blank" rel="noopener">Canal de YouTube</a></div>
+    </div>
+    <ul class="cl">
+      <li><b>Todas las sesiones grabadas</b><span>Busca por tema la clase de lo que estás viendo en la ronda.</span></li>
+      <li><b>Fisiología a la cabecera</b><span>Ventilación, gases, hemodinamia y el resto del núcleo, explicados desde la fisiología.</span></li>
+      <li><b>Horario y enlace</b><span>En la página del curso está el calendario y cómo entrar a la sesión en vivo.</span></li>
+      <li><b>Si te toca presentar</b><span>Empieza con una pregunta clínica, no con la definición. Una idea por diapositiva, con la referencia mínima al pie de la que cita el dato. Explica la fisiología con un esquema antes que con texto, cierra con lo que cambia en la cabecera del paciente y respeta el tiempo.</span></li>
+    </ul>
+  </div>
+</section>
+<div class="band sub">
+  <div class="wrap">
+    <div>
+      <details class="objd" id="objd" open><summary><h2 id="objt">Lo que se espera que aprendas</h2></summary>
+      <ol class="obj" id="obj"></ol>
+      <div class="src" id="objsrc"></div></details>
+    </div>
+    <div>
+      <h2>Cómo usar esta ruta</h2>
+      <ul class="how">
+        <li><b>1</b><span>Menos es más: cada estación tiene una lectura imprescindible, marcada en magenta. Esa es la meta. Las demás son recomendadas, y las de "si quieres más" son para cuando el tema te enganche.</span></li>
+        <li><b>2</b><span>Pon arriba la fecha en que empezaste y la página te lleva a la estación de esta semana. Marca lo que lees: el avance se guarda en este navegador, solo para ti.</span></li>
+        <li><b>3</b><span>"Abrir PDF" lo abre de una vez, en el celular o en el computador, sin cuenta de Dropbox y sin buscar en carpetas.</span></li>
+        <li><b>4</b><span>Las estaciones marcadas como núcleo (gases, ventilación mecánica, choque y vasoactivos, monitoría hemodinámica) son para todos los que rotan: es lo que se enseña a fondo en la ronda, y conviene llegar habiéndolo leído.</span></li>
+        <li><b>5</b><span>Al final de cada estación marca lo que ya logras hacer. Nadie te supervisa: la ruta es tuya, y en "Mi cierre de rotación" ves tu avance completo.</span></li>
+        <li><b>6</b><span>¿Encontraste algo mejor que lo que está aquí? Tráelo a la ronda: la ruta crece con lo que ustedes aportan.</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<main id="blocks"></main>
+<section class="band prac" aria-labelledby="ph">
+  <div class="wrap">
+    <h2 id="ph" class="sh">Tu rotación en la práctica</h2>
+    <div class="pg">
+      <div class="pc">
+        <h3>Cómo presentar tu paciente en la ronda</h3>
+        <ol class="obj">
+          <li>Días de estancia en el hospital y en la UCIP.</li>
+          <li>Peso y superficie corporal.</li>
+          <li>Diagnósticos completos y actualizados.</li>
+          <li>Balance de líquidos completo.</li>
+          <li>Evaluación por sistemas.</li>
+          <li>Ayudas diagnósticas, interpretadas.</li>
+          <li>Análisis de cómo está hoy y plan.</li>
+        </ol>
+        <div class="src">Del acta de aprendizaje de la rotación: así se espera la evolución de mañana, tarde y noche.</div>
+      </div>
+      <div class="pc">
+        <h3>Mi bitácora de procedimientos</h3>
+        <p class="pp">Cuenta los procedimientos que haces en la unidad. Se guarda solo en tu navegador.</p>
+        <ul class="proc" id="proc"></ul>
+      </div>
+      <div class="pc">
+        <h3>Cómo te evalúan</h3>
+        <p class="pp">Cada universidad tiene su propio formato de evaluación. En general se valora lo que sabes, lo que haces a la cabecera del paciente y cómo trabajas con el equipo y con las familias. Pregunta el primer día cómo te evalúa tu programa y si hay examen al final.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band finder" aria-labelledby="fh">
+  <div class="wrap">
+    <h2 id="fh">¿Tienes un paciente con…?</h2>
+    <p class="l">Tres lecturas para llegar preparado a la ronda de mañana.</p>
+    <div class="chips" id="chips"></div>
+    <div class="fres" id="fres"></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="qh">
+  <div class="wrap">
+    <h2 id="qh" class="sh">Ponte a prueba antes de la ronda</h2>
+    <p class="pp">Doce preguntas del núcleo y de las estaciones. Cambian cada mes, y también el orden de las respuestas. Si dudas, la respuesta te dice qué leer.</p>
+    <div class="qz" id="qz"></div>
+    <div class="qs" id="qs"></div>
+  </div>
+</section>
+<section class="band cierre" id="cierre" aria-labelledby="cih">
+  <div class="wrap">
+    <h2 id="cih" class="sh">Mi cierre de rotación</h2>
+    <p class="pp">Esta ruta no tiene supervisor: el seguimiento lo llevas tú. Al final, revisa tu avance, responde tres preguntas y copia el resumen para tu evaluación o tu portafolio.</p>
+    <div class="cgrid">
+      <ul class="cstat" id="cstat"></ul>
+      <div class="refl">
+        <label for="r1">¿Qué aprendí que voy a usar con mis pacientes?</label><textarea id="r1" rows="3"></textarea>
+        <label for="r2">¿Qué me faltó, y cómo lo voy a completar?</label><textarea id="r2" rows="3"></textarea>
+        <label for="r3">¿Qué cambiarías de esta rotación?</label><textarea id="r3" rows="3"></textarea>
+        <button type="button" id="copres">Copiar mi resumen</button>
+        <p class="src">Se guarda solo en este navegador. Nadie más lo ve hasta que tú lo copies y lo envíes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>Lo más reciente</h2>
+      <p class="src">Las publicaciones más nuevas de las rutas, ordenadas por año de publicación.</p>
+      <ul class="nov" id="nov"></ul>
+    </div>
+    <div>
+      <h2>Además de leer</h2>
+      <ul class="nov">
+        <li><b>Gases</b><span>En la ruta de gases está el catálogo de gases reales de la unidad para practicar. Recuerda: a 2.600 m un pH 7,42 con pCO2 32 y HCO3 21 es habitual, no normal.</span></li>
+        <li><b>Videos</b><span>Las sesiones de los miércoles del <a href="https://claude.ai/artifact/8EpBgqynCfB3f6RVaTGuit" target="_blank" rel="noopener">Curso de Fisiología en UCIP</a> quedan grabadas en el <a href="https://www.youtube.com/@CursodefisiologiaenUCIP" target="_blank" rel="noopener">canal de YouTube</a>; muchas siguen estos mismos temas.</span></li>
+        <li><b>Todo</b><span>Lo que no está en tu ruta sigue en la biblioteca completa, ordenada en 18 temas: <a href="https://www.dropbox.com/scl/fo/i8zz2mcevvu9np795h3h6/h?rlkey=4dz4u0cv4dogrrkgkspuxwow3&dl=0" target="_blank" rel="noopener">explorar toda la biblioteca</a>.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <span>Curada por Pablo Vásquez Hoyos, UCIP Hospital de San José. Actualizada en noviembre de 2026.</span>
+    <a class="btn" id="dbx" href="https://www.dropbox.com/scl/fo/i8zz2mcevvu9np795h3h6/h?rlkey=4dz4u0cv4dogrrkgkspuxwow3&dl=0" target="_blank" rel="noopener">Explorar toda la biblioteca</a>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const K={
+kit:[
+["17_Miscelanea/2016 - Guia - Criterios ingreso UCIP Colombia.pdf","Criterios de ingreso a UCIP en Colombia","Quién entra, quién sale y por qué: la base del triage de la unidad."],
+["14_Reanimacion Trauma y Urgencias/2025 - Guia - European Resuscitation Council Guidelines 2025 Paediatric Life Support.pdf","Soporte vital pediátrico, ERC 2025","Las guías de reanimación vigentes. Léelas antes de tu primer código."],
+["12_Farmacologia Sedacion y Analgesia/2023 - Ref - Dosis diluciones e infusiones paciente critico v1.0.pdf","Dosis, diluciones e infusiones del paciente crítico","Referencia de bolsillo para formular infusiones sin errores."]
+],
+kitm:[
+["09_Cardiologia Critica/2013 - Estudio - Desarrollo FC y FR normales en ninos.pdf","Frecuencia cardiaca y respiratoria normales por edad"],
+["01_Libros y Textos de Referencia/2016 - Libro - Rogers & Morrison - Manual Cuidados Intensivos Pediátricos 5ed.pdf","Rogers, Manual de cuidados intensivos pediátricos"],
+["01_Libros y Textos de Referencia/2024 - Tratado UCI Pediátrica SLACIP.pdf","Tratado de UCI pediátrica SLACIP 2024"],
+["17_Miscelanea/2019 - Guia - Frankel - Criterios de ingreso egreso y niveles de UCIP - Pediatr Crit Care Med.pdf","Criterios de ingreso, egreso y niveles de UCIP (SCCM 2019)"]
+]};
+const E={
+resp:[["04_SDRA y Falla Respiratoria Aguda/2013 - Rev - Falla respiratoria aguda en ninos.pdf","Falla respiratoria aguda en niños","Mecanismos y signos para reconocerla antes de que descompense."],
+["03_Soporte Respiratorio No Invasivo y Alto Flujo/2022 - Rev - Oxigeno como medicamento Medina.pdf","El oxígeno como medicamento","Dosis, metas y daño por exceso."],
+["03_Soporte Respiratorio No Invasivo y Alto Flujo/2016 - Rev - Bronquiolitis viral en ninos NEJM.pdf","Bronquiolitis viral, revisión NEJM","La causa más frecuente de ingreso respiratorio a la unidad."],
+["02_Ventilacion Mecanica/2025 - Rev -Kneyber & Rimesberger - What every paediatrician needs to know about MV - Eur J of Ped.pdf","Lo que todo pediatra debe saber de ventilación mecánica","Escrita justo para residentes de pediatría."]],
+sdra:["04_SDRA y Falla Respiratoria Aguda/2023 - Cons - PALICC-2 SDRA pediatrico consenso.pdf","PALICC-2, consenso de SDRA pediátrico","Definición y recomendaciones vigentes del SDRA en niños."],
+arma:["04_SDRA y Falla Respiratoria Aguda/2000 - RCT - ARMA ARDSnet volumen corriente bajo SDRA NEJM.pdf","ARMA: volumen corriente bajo en SDRA","El ensayo que fundó la ventilación protectora."],
+amato:["04_SDRA y Falla Respiratoria Aguda/2015 - Estudio - Amato - Driving pressure y sobrevida SDRA NEJM.pdf","Driving pressure y sobrevida","Por qué miramos la presión de distensión."],
+asin:["02_Ventilacion Mecanica/XXXX - Rev - Asincronias ventilatorias.pdf","Asincronías paciente-ventilador","Por qué el niño pelea el ventilador y qué hacer."],
+curvas:["04_SDRA y Falla Respiratoria Aguda/XXXX - Presentacion - Curvas de ventilacion mecanica basico.pptx","Curvas del ventilador, nivel básico","Para leer la pantalla del ventilador en la ronda."],
+prospect:["04_SDRA y Falla Respiratoria Aguda/2026 - RCT - Curley - PROSpect prono y VAFO en PARDS temprano - Lancet.pdf","PROSpect: prono y VAFO en SDRA pediátrico temprano","Ensayo pediátrico reciente sobre prono y alta frecuencia."],
+ssc:["06_Sepsis e Infecciones/2026 - Guia - Weiss - Surviving Sepsis Campaign ninos 2026 - Pediatr Crit Care Med.pdf","Surviving Sepsis Campaign niños 2026","La guía vigente de sepsis y choque séptico en niños. Reemplaza la de 2020."],
+ssc20:["06_Sepsis e Infecciones/2020 - Guia - SSC Campana sobrevivir sepsis pediatrica espanol.pdf","Surviving Sepsis Campaign pediátrica 2020, en español","La versión anterior, útil para leer en español."],
+phx:["06_Sepsis e Infecciones/2024 - Cons - Schlapbach - Phoenix criterios de sepsis y choque septico pediatrico - JAMA.pdf","Phoenix: la nueva definición de sepsis en niños","Sepsis es infección con disfunción orgánica, ya no SIRS."],
+feast:["05_Hemodinamia Perfusion y Shock/2011 - RCT - FEAST Mortalidad bolo fluido ninos africanos NEJM.pdf","FEAST: bolos de líquidos en niños","El ensayo que obligó a repensar el bolo de rutina."],
+lact:["05_Hemodinamia Perfusion y Shock/2021 - Rev - Niveles lactato en sepsis revision 8 puntos.pdf","Lactato en sepsis en 8 puntos","Qué te dice el lactato y qué no."],
+latam:["06_Sepsis e Infecciones/2021 - Cons - Primer Consenso LATAM Sepsis 2021.pdf","Primer consenso latinoamericano de sepsis","Recomendaciones pensadas para nuestro contexto."],
+accm:["05_Hemodinamia Perfusion y Shock/2017 - Guia - ACCM Parametros practica clinica monitoreo hemodinamico.pdf","ACCM: parámetros de monitoreo hemodinámico","Qué monitorizar y con qué metas en el niño crítico."],
+cvc:["11_Procedimientos y Accesos Vasculares/2011 - Rev - Zimmerman Cateter venoso central.pdf","Catéter venoso central","Técnica, sitios y complicaciones antes de tu primer acceso."],
+art:["11_Procedimientos y Accesos Vasculares/2025 - Rev - Linea arterial revision.pdf","Línea arterial","Indicaciones, técnica y lectura de la curva."],
+via:["11_Procedimientos y Accesos Vasculares/2010 - Protocolo - Via aerea dificil.pdf","Protocolo de vía aérea difícil","Plan A, B y C antes de que lo necesites."],
+tce:["08_Neurologia Critica/2019 - Guia - Kochanek - TCE grave pediatrico 3a ed resumen ejecutivo - Neurosurgery.pdf","Guía de TCE grave pediátrico, 3.ª edición","Metas de PIC, perfusión cerebral y tratamientos con su nivel de evidencia."],
+status:["08_Neurologia Critica/2013 - Protocolo - Status epileptico.pdf","Protocolo de estado epiléptico","Los minutos cuentan: qué dar y cuándo."],
+iso:["07_Nefrologia Critica/2018 - Guia - Feld - Liquidos IV de mantenimiento AAP - Pediatrics.pdf","Líquidos de mantenimiento, guía AAP","Isotónicos para la mayoría; revisa a quiénes excluye la guía."],
+iso14:["07_Nefrologia Critica/2014 - Meta - Fluidos IV isotonicos vs hipotonico ninos hospitalizados Pediatrics.pdf","Líquidos isotónicos vs hipotónicos, metaanálisis","La evidencia detrás de la guía."],
+cad:["13_Nutricion Metabolismo y Endocrinologia/2018 - RCT - NEJM Velocidad infusion fluidos en cetoacidosis.pdf","Velocidad de líquidos en cetoacidosis","El ensayo que cambió el miedo al edema cerebral."],
+ab:["07_Nefrologia Critica/2014 - Rev - Integracion trastornos acido-base electroliticos NEJM.pdf","Ácido-base y electrolitos integrados, NEJM","Une los gases con el ionograma."],
+lra:["07_Nefrologia Critica/2011 - Rev - Evaluacion y manejo LRA en UCIP.pdf","Lesión renal aguda en UCIP","Evaluación y manejo práctico."],
+k:["07_Nefrologia Critica/2015 - Rev - Potasio NEJM.pdf","Potasio, revisión NEJM","Hipo e hiperkalemia sin sustos."],
+na:["07_Nefrologia Critica/2015 - Rev - Sterns Trastornos sodio plasmatico causas.pdf","Trastornos del sodio plasmático","Causas y corrección segura."],
+sed:["12_Farmacologia Sedacion y Analgesia/2022 - Guia - Smith - PANDEM dolor sedacion bloqueo y delirium - Pediatr Crit Care Med.pdf","PANDEM: dolor, sedación, relajación y delirium","La guía SCCM de 2022 para el niño en UCIP."],
+sed17:["12_Farmacologia Sedacion y Analgesia/2017 - Rev - Sedacion analgesia y bloqueo neuromuscular UCIP.pdf","Sedación, analgesia y relajación en UCIP, revisión","Fármacos y dosis en una lectura corta."],
+esc:["12_Farmacologia Sedacion y Analgesia/XXXX - Rev - Escalas sedacion en UCIP.pdf","Escalas de sedación","Medir antes de subir o bajar una infusión."],
+tx:["05_Hemodinamia Perfusion y Shock/2018 - Cons - Valentine - TAXI transfusion de globulos rojos en UCIP - Pediatr Crit Care Med.pdf","TAXI: cuándo transfundir glóbulos rojos en UCIP","Umbrales restrictivos y las poblaciones donde no aplican."],
+tx17:["05_Hemodinamia Perfusion y Shock/2017 - Rev - Decision de transfusion en UCIP.pdf","La decisión de transfundir en UCIP","Una revisión corta para empezar."],
+fin:["08_Neurologia Critica/2017 - Rev - Cuidado final de vida y duelo en UCIP.pdf","Final de vida y duelo en UCIP","Acompañar a la familia cuando ya no hay curación."],
+nohacer:["17_Miscelanea/2018 - Rev - Gonzalez de Molina - Recomendaciones de no hacer en el paciente critico - Med Intensiva.pdf","Recomendaciones de \"no hacer\" en el paciente crítico","Calidad también es dejar de hacer lo inútil."],
+podium:["15_Escalas Scores y Outcomes/2022 - Cons - PODIUM Resumen.pdf","PODIUM: disfunción orgánica pediátrica","Las definiciones actuales de falla orgánica."],
+pim:["15_Escalas Scores y Outcomes/2013 - Estudio - Straney PIM3 version actualizada.pdf","PIM3, predicción de mortalidad","El score que usamos al ingreso."],
+consent:["17_Miscelanea/XXXX - Rev - Consentimiento informado NEJM.pdf","Consentimiento informado, NEJM","Qué es informar de verdad."],
+muerte:["08_Neurologia Critica/2023 - Guia - Greer - Muerte encefalica pediatrica y adulta AAN-AAP-CNS-SCCM - Neurology.pdf","Muerte encefálica, guía 2023","Prerrequisitos, examen, apnea y pruebas auxiliares en niños y adultos."],
+clabsi:["06_Sepsis e Infecciones/2022 - Guia - Buetti - Prevencion de infeccion asociada a cateter central - Infect Control Hosp Epidemiol.pdf","Prevenir la bacteriemia asociada a catéter, 2022","Prácticas esenciales para cada línea central."],
+bronq:["03_Soporte Respiratorio No Invasivo y Alto Flujo/2014 - Guia - Ralston - Bronquiolitis AAP - Pediatrics.pdf","Bronquiolitis, guía AAP","Qué no hacer: broncodilatadores, esteroides y estudios de rutina."],
+frankel:["17_Miscelanea/2019 - Guia - Frankel - Criterios de ingreso egreso y niveles de UCIP - Pediatr Crit Care Med.pdf","Criterios de ingreso, egreso y niveles de UCIP","Quién necesita la unidad y cuándo puede salir."],
+elso:["04_SDRA y Falla Respiratoria Aguda/2020 - Guia - Maratta - ECMO respiratorio pediatrico ELSO - ASAIO J.pdf","ECMO respiratorio pediátrico, guía ELSO 2020","Indicaciones, contraindicaciones y manejo en el niño."],
+lib:["02_Ventilacion Mecanica/2023 - Guia - Abu-Sultaneh - Liberacion de la ventilacion mecanica pediatrica PALISI - Am J Respir Crit Care Med.pdf","Liberación del ventilador, guía PALISI 2023","Prueba de ventilación espontánea, fuerza respiratoria y estridor posextubación."],
+pocus:["10_Ecografia Bedside POCUS/2020 - Guia - Singh - POCUS en UCIN y UCIP ESPNIC - Crit Care.pdf","Guía ESPNIC de POCUS en UCIN y UCIP","Las 39 recomendaciones: corazón, pulmón, vasos, cerebro y abdomen."],
+delir:["08_Neurologia Critica/2017 - Rev - Delirium en UCIP.pdf","Delirium en la UCIP","Frecuente, subdiagnosticado y prevenible."],
+postparo:["14_Reanimacion Trauma y Urgencias/2019 - Guia - AHA Post-paro cardiaco pediatrico.pdf","Cuidado posparo cardiaco pediátrico, AHA","Metas de las primeras 72 horas."],
+npt:["13_Nutricion Metabolismo y Endocrinologia/XXXX - RCT - Nutricion parenteral temprana vs tardia UCIP.pdf","Nutrición parenteral temprana vs tardía","Más temprano no siempre es mejor."],
+fam:["14_Reanimacion Trauma y Urgencias/XXXX - RS - Presencia familiar durante reanimacion.pdf","Presencia de la familia durante la reanimación","Qué dice la evidencia sobre dejarlos entrar."]
+};
+const m=(p,t)=>[p,t];
+const OBJPED=["Comprender la fisiopatología de las entidades críticas más frecuentes en pediatría.","Conocer los principios de la monitorización invasiva y no invasiva.","Identificar y manejar de forma precoz la insuficiencia respiratoria y el choque.","Adquirir destreza en intubación orotraqueal, cateterismo central y líneas arteriales.","Manejar adecuadamente el dolor del niño críticamente enfermo.","Afrontar la muerte, personalmente y con la familia del paciente.","Analizar los aspectos éticos del cuidado del niño crítico.","Promover la calidad y el uso eficiente de los recursos de la UCI."];
+const KIT=["Antes del primer día","Lo mínimo para no perderte en la primera ronda.","kit"];
+const N={
+gases:{t:"Gases sanguíneos",l:"G",d:"Oxigenación, ventilación, perfusión y ácido-base en una sola lectura, a 2.600 m.",
+b:[[E.ab,
+["07_Nefrologia Critica/2018 - Rev - Interpretacion gases arteriales en 3 pasos.pdf","Gases arteriales en 3 pasos","Un método simple para leer los gases de la ronda."],
+["17_Miscelanea/XXXX - Rev - Gasimetria en altitud.pdf","Gasimetría en la altura","En Bogotá lo habitual no es lo normal."],
+["18_Gases Sanguineos/Catalogo de gases.html","Practica con gases reales de la unidad","Escoge casos sin ver la lectura y compara tu interpretación."]],[
+m("07_Nefrologia Critica/2017 - Rev - Interpretacion gases arteriales.pdf","Interpretación de gases arteriales"),
+m("07_Nefrologia Critica/2018 - Rev - Uso diagnostico exceso de base NEJM.pdf","Uso diagnóstico del exceso de base, NEJM"),
+m("03_Soporte Respiratorio No Invasivo y Alto Flujo/2016 - Rev - Monitorizacion estado de oxigenacion.pdf","Monitorización de la oxigenación"),
+m("04_SDRA y Falla Respiratoria Aguda/2012 - Estudio - PAFI vs SAFI oxigenacion.pdf","PaO2/FiO2 vs SpO2/FiO2")]],
+a:[[["07_Nefrologia Critica/XXXX - Fis - Metodo Stewart acido-base.pdf","Método de Stewart","El enfoque fisicoquímico del ácido-base."],
+["07_Nefrologia Critica/2014 - Rev - Acidosis lactica NEJM.pdf","Acidosis láctica, NEJM","Tipos A y B."],
+["04_SDRA y Falla Respiratoria Aguda/XXXX - Fis - Calculo del shunt intrapulmonar.pdf","Cálculo del shunt intrapulmonar","La oxigenación más allá de la PaO2/FiO2."],
+["17_Miscelanea/2003 - Fis - West PaO2 en altitud.pdf","West: PaO2 en la altura","La fisiología clásica de la hipoxia hipobárica."]],[
+m("07_Nefrologia Critica/XXXX - Fis - Fisiologia acido-base capitulos 1 y 2.pdf","Fisiología ácido-base, capítulos 1 y 2"),
+m("07_Nefrologia Critica/XXXX - Rev - Neligan Equilibrio acido-base en medicina critica.pdf","Equilibrio ácido-base en medicina crítica"),
+m("07_Nefrologia Critica/XXXX - Rev - Oxigeno y CO2 Nunn 8va ed capitulo.pdf","Oxígeno y CO2, capítulo de Nunn"),
+m("05_Hemodinamia Perfusion y Shock/XXXX - Estudio - Reproducibilidad gases sangre gap CO2.pdf","Reproducibilidad de gases y gap de CO2")]]},
+vm:{t:"Ventilación mecánica",l:"V",d:"Del ventilador como caja negra a entender lo que le hace al pulmón.",
+b:[[E.resp[3],E.curvas,
+["02_Ventilacion Mecanica/XXXX - Fis - Fisiologia de la ventilacion.pdf","Fisiología de la ventilación","La base para entender cada modo."],E.asin],[
+m("02_Ventilacion Mecanica/2013 - Rev - Ghuman, Khemani, Newth - Fisiologia respiratoria pediatrica aplicada - Paediatr Child Health.pdf","Fisiología respiratoria pediátrica aplicada, lo esencial"),
+m("02_Ventilacion Mecanica/2011 - Rev - Triggering Ventilator Interations - Res Care.pdf","Disparo del ventilador"),
+m("02_Ventilacion Mecanica/2011 - Rev - Cycling Mechanical Ventilator Breath - Res Care.pdf","Ciclado del ventilador"),
+m("02_Ventilacion Mecanica/2016 - Rev - Donoso - Monitorización respiratoria en UCIP - Bol Med Hosp Infant Mex.pdf","Monitorización respiratoria en UCIP"),
+m("02_Ventilacion Mecanica/2025 - Rev - Ventilacion volumen vs presion en ninos.pdf","Ventilación por volumen vs por presión en niños")]],
+a:[[["02_Ventilacion Mecanica/2019 - Rev - Marini - Evolving concepts for safer ventilation - Critical Care.pdf","Marini: conceptos para una ventilación más segura","El marco conceptual actual."],
+["02_Ventilacion Mecanica/XXXX - Fis - Mechanical Power y termodinamica VILI.pdf","Poder mecánico y lesión pulmonar","La energía que el ventilador entrega al pulmón."],
+["02_Ventilacion Mecanica/2025 - Rev - Bedside Vent Settings guided by Res Mechanics in ARDS - Ann Inten Care.pdf","Ajuste del ventilador guiado por mecánica","De la teoría a la perilla."],
+["02_Ventilacion Mecanica/XXXX - Rev - Presion esofagica y transpulmonar en VM.pdf","Presión esofágica y transpulmonar","Separar pulmón de pared torácica."]],[
+m("02_Ventilacion Mecanica/2025 - Rev - How to Quantify Respiratory Effort and Drive in Children - Inten Care Med.pdf","Esfuerzo y drive respiratorio en niños"),
+m("02_Ventilacion Mecanica/2024 - Rev - Driving pressure in VM revision - WJ Crit Care Med.pdf","Driving pressure, revisión"),
+m("02_Ventilacion Mecanica/XXXX - RS - Curva presion-tiempo dinamica Stress Index.pdf","Stress index"),
+m("02_Ventilacion Mecanica/XXXX - Rev - Titulacion PEEP.pdf","Titulación de PEEP"),
+m("02_Ventilacion Mecanica/2024 - Estudio - Six methods to determine exp time constants in MV - Inten Care Med Exper.pdf","Constante de tiempo espiratoria"),E.lib]]},
+choque:{t:"Choque y vasoactivos",l:"C",d:"Reconocer el choque temprano, no ahogar al paciente y escoger bien el vasoactivo.",
+b:[[E.ssc,E.feast,
+["05_Hemodinamia Perfusion y Shock/2010 - Rev - Drogas vasoactivas en shock circulatorio.pdf","Drogas vasoactivas en choque circulatorio","Receptores, dosis y cuándo usar cada una."],
+["05_Hemodinamia Perfusion y Shock/XXXX - Rev - Shock circulatorio NEJM.pdf","Choque circulatorio, NEJM","Los cuatro tipos de choque en una revisión."]],[
+m("05_Hemodinamia Perfusion y Shock/2026 - RS - Seguridad vasoactivos perifericos pediatria.pdf","Vasoactivos por vena periférica en pediatría"),
+m("05_Hemodinamia Perfusion y Shock/2005 - Rev - Shock circulatorio en ninos.pdf","Choque circulatorio en niños"),
+E.lact,E.latam,E.phx,E.ssc20]],
+a:[[["05_Hemodinamia Perfusion y Shock/2010 - RCT - De Backer - Dopamina vs norepinefrina en shock NEJM.pdf","De Backer 2010: dopamina vs norepinefrina","El ensayo que movió la elección del vasopresor."],
+["05_Hemodinamia Perfusion y Shock/2018 - Fis - Definicion y fisiopatologia shock vasoplegico.pdf","Choque vasopléjico","Fisiopatología y opciones más allá de la norepinefrina."],
+["05_Hemodinamia Perfusion y Shock/2019 - Rev - Reconsiderando vasopresores en shock cardiogenico.pdf","Vasopresores en choque cardiogénico","Cuando el corazón es el problema."],
+["01_Libros y Textos de Referencia/2019 - Capitulo - 19 Pharmacology of Cardiovascular Drugs - en Critical Heart Disease in Infants and Children 3rd ed.pdf","Farmacología de los fármacos cardiovasculares","Inotrópicos, vasopresores e inodilatadores en niños."]],[
+m("05_Hemodinamia Perfusion y Shock/XXXX - Rev - Fenotipos de Choque.pdf","Fenotipos de choque"),
+m("05_Hemodinamia Perfusion y Shock/2026 - Metanalisis 2026 Chqoue spetico pediatrico..pdf","Metaanálisis 2026 de choque séptico pediátrico"),
+m("06_Sepsis e Infecciones/2024 - Estudio - Sanchez Pinto - Phoenix derivacion y validacion - JAMA.pdf","Phoenix: derivación y validación del score"),
+m("05_Hemodinamia Perfusion y Shock/2010 - Rev - Fluid creep el pendulo no ha retrocedido.pdf","Fluid creep"),
+m("05_Hemodinamia Perfusion y Shock/XXXX - Rev - Mecanismos mortalidad excesiva terapia temprana.pdf","Por qué la terapia temprana agresiva puede dañar")]]},
+mon:{t:"Monitoría hemodinámica",l:"M",d:"Qué mide cada número, cuánto creerle y qué hacer con él.",
+b:[[E.accm,
+["05_Hemodinamia Perfusion y Shock/2011 - Rev - Monitorizacion hemodinamica actualizacion Crit Care.pdf","Monitorización hemodinámica, actualización","Del examen físico al gasto cardiaco."],
+["05_Hemodinamia Perfusion y Shock/XXXX - Rev - Valoracion precarga y respuesta a fluidos.pdf","Precarga y respuesta a fluidos","Antes del siguiente bolo."],
+["05_Hemodinamia Perfusion y Shock/2018 - Rev - Debemos medir la PVC para guiar fluidos.pdf","¿Medir la PVC para guiar los líquidos?","Lo que la PVC dice y lo que no."]],[
+m("05_Hemodinamia Perfusion y Shock/2017 - Estudio - Curvas centiles FC y PA en ninos UCIP.pdf","Centiles de FC y PA en niños en UCIP"),
+E.art,
+m("10_Ecografia Bedside POCUS/2016 - Rev - Ecocardiografia focalizada en UCIP.pdf","Ecocardiografía focalizada en UCIP"),
+m("05_Hemodinamia Perfusion y Shock/XXXX - Rev - PVC no predictor de precarga.pdf","La PVC no predice precarga")]],
+a:[[["01_Libros y Textos de Referencia/2005 - Libro - Pinsky - Functional Hemodynamic Monitoring.pdf","Pinsky, Functional Hemodynamic Monitoring","El texto de referencia de la monitoría funcional."],
+["05_Hemodinamia Perfusion y Shock/XXXX - Rev - Monitorizacion hemodinamica funcional.pdf","Monitorización hemodinámica funcional","Variabilidad de pulso y maniobras dinámicas."],
+["05_Hemodinamia Perfusion y Shock/XXXX - Estudio - Mediciones PiCCO en ninos.pdf","Termodilución transpulmonar (PiCCO) en niños","Gasto cardiaco, agua extravascular y valores pediátricos."],
+["05_Hemodinamia Perfusion y Shock/2021 - Rev - Delta PCO2 arteriovenosoa gap de CO2.pdf","Delta de PCO2 venoarterial","Gasto cardiaco a partir de dos gases."]],[
+m("05_Hemodinamia Perfusion y Shock/2025 - Rev - Monitorizacion hemodinamica.pdf","Monitorización hemodinámica 2025"),
+m("06_Sepsis e Infecciones/XXXX - RCT - Efectividad tratamiento guiado por PiCCO.pdf","Tratamiento guiado por PiCCO"),
+m("05_Hemodinamia Perfusion y Shock/XXXX - Estudio - Valores casi normales agua extravascular pulmonar.pdf","Agua extravascular pulmonar"),
+m("01_Libros y Textos de Referencia/2018 - Libro - Pinto & Silva - Monitoring Tissue Perfusion in Shock 1st ed.pdf","Monitoring Tissue Perfusion in Shock"),
+m("05_Hemodinamia Perfusion y Shock/2025 - Rev - Cinetica del lactato.pdf","Cinética del lactato")]]}
+};
+const nb=(k,lv,week)=>{const n=N[k],s=n[lv];return[n.t+(lv==="a"?", nivel avanzado":""),n.d,s[0],s[1],week?null:"Núcleo, toda la rotación",week?null:n.l,1]};
+const NUC=lv=>["gases","vm","choque","mon"].map(k=>nb(k,lv,0));
+const P={
+pediatria:{lab:"Pediatría · 1 mes",who:"residente de pediatría",unit:"Semana",kit:1,lead:"Un mes. El núcleo de gases, ventilación, choque y monitoría lo lees a lo largo de toda la rotación; cada semana suma los otros temas de tu programa.",
+obj:OBJPED,src:"Objetivos del acta de aprendizaje de Cuidado Intensivo Pediátrico, Hospital de San José. Ruta ajustada a la rotación de un mes.",
+b:[KIT,...NUC("b"),
+["Respiratorio en la práctica","Objetivo 3. Falla respiratoria, oxígeno, bronquiolitis y asma: lo que más ingresa.",[
+E.resp[0],E.resp[1],E.resp[2],E.bronq],[
+m("04_SDRA y Falla Respiratoria Aguda/2010 - Protocolo - Status asmatico.pdf","Protocolo de estado asmático"),
+m("03_Soporte Respiratorio No Invasivo y Alto Flujo/XXXX - RS - Cuando dar oxigeno a ninos en altitud.pdf","Cuándo dar oxígeno a niños en la altura"),
+m("03_Soporte Respiratorio No Invasivo y Alto Flujo/2024 - RCT - HFNC vs CPAP en bronquiolitis.pdf","Alto flujo vs CPAP en bronquiolitis"),
+m("04_SDRA y Falla Respiratoria Aguda/2013 - Rev - Status asmaticus pediatrico.pdf","Estado asmático pediátrico"),
+m("12_Farmacologia Sedacion y Analgesia/XXXX - RCT - Efectividad sulfato magnesio como tratamiento inicial.pdf","Sulfato de magnesio como tratamiento inicial"),
+m("03_Soporte Respiratorio No Invasivo y Alto Flujo/2018 - Estudio - Experiencia CNAF en UCIP Colombia.pdf","Experiencia con CNAF en UCIP de Colombia")]],
+["Sepsis e infecciones en UCIP","Del foco al antibiótico correcto, y las infecciones que adquirimos en la unidad.",[E.phx,E.latam,
+["06_Sepsis e Infecciones/XXXX - Rev - Neumonia adquirida comunidad que requiere UCIP.pdf","Neumonía grave que requiere UCIP","La infección más frecuente en la unidad."],
+["06_Sepsis e Infecciones/XXXX - Rev - NAV neumonia asociada VM en pediatria.pdf","Neumonía asociada al ventilador","Diagnóstico y prevención."]],[
+m("06_Sepsis e Infecciones/2010 - Protocolo - Antibioticoterapia empirica en UCIP.pdf","Protocolo de antibioticoterapia empírica en UCIP"),
+m("06_Sepsis e Infecciones/2016 - Estudio - Procalcitonina marcador sepsis en ninos.pdf","Procalcitonina en sepsis pediátrica"),
+m("06_Sepsis e Infecciones/2017 - Rev - Esteroides adyuvantes en sepsis pediatrica.pdf","Esteroides adyuvantes en sepsis pediátrica"),
+m("06_Sepsis e Infecciones/XXXX - Rev - Dengue hemorragico y shock.pdf","Dengue grave y choque"),
+m("06_Sepsis e Infecciones/XXXX - Rev - Infecciones cateter en ninos.pdf","Infecciones asociadas a catéter en niños"),E.clabsi]],
+["Neurocrítico, líquidos y metabólico","Hipertensión endocraneana, estado epiléptico, líquidos de mantenimiento y cetoacidosis.",[E.tce,E.status,E.iso,E.cad],[
+m("13_Nutricion Metabolismo y Endocrinologia/2022 - Guia - DKA cetoacidosis diabetica 2022.pdf","Guía de cetoacidosis diabética 2022"),
+E.muerte,E.na,
+m("08_Neurologia Critica/2013 - Rev - Encefalitis aguda.pdf","Encefalitis aguda")]],
+["Dolor, sangre, ética y final de vida","Objetivos 5 a 8. Un niño sin dolor, sin transfusiones de más, y una familia acompañada.",[E.sed,E.tx,E.fin,E.nohacer],[
+E.esc,
+m("12_Farmacologia Sedacion y Analgesia/XXXX - Rev - Minimizar tolerancia y abstinencia en criticos.pdf","Tolerancia y abstinencia a sedantes"),
+E.fam,E.npt,E.delir,E.sed17,E.tx17]]
+]},
+electiva:{lab:"Pediatría electiva · mes 2",who:"residente de pediatría en electiva",unit:"Semana",kit:0,lead:"Para quien vuelve en electiva: el núcleo sube a nivel avanzado y las semanas profundizan en SDRA, procedimientos, riñón y calidad.",
+obj:OBJPED,src:"Objetivos del acta de aprendizaje de Cuidado Intensivo Pediátrico, Hospital de San José. Segundo mes, para quienes repiten en electiva.",
+b:[...NUC("a"),["Ventilación mecánica y SDRA","Del ventilador como caja negra a entender lo que le hace al pulmón.",[E.sdra,E.arma,E.amato,E.asin],[
+E.prospect,E.curvas,
+m("02_Ventilacion Mecanica/2025 - Rev - Ventilacion volumen vs presion en ninos.pdf","Ventilación por volumen vs por presión en niños"),
+m("03_Soporte Respiratorio No Invasivo y Alto Flujo/2022 - Meta - Hiperoxia y mortalidad en ninos.pdf","Hiperoxia y mortalidad en niños")]],
+["Procedimientos y monitoría","Objetivos 2 y 4. Ahora te toca ponerlos.",[E.cvc,E.art,E.via,
+["10_Ecografia Bedside POCUS/2017 - Rev - CVC guiado por ecografia.pdf","Catéter central guiado por ecografía","La técnica que hoy se espera."]],[
+m("11_Procedimientos y Accesos Vasculares/2012 - Rev - Acceso vascular intraoseo en urgencias.pdf","Acceso intraóseo en urgencias"),
+m("11_Procedimientos y Accesos Vasculares/2015 - Rev - Sistemas drenaje pleural manejo.pdf","Sistemas de drenaje pleural"),
+m("11_Procedimientos y Accesos Vasculares/XXXX - Rev - Medir tension arterial cateter arterial 5 pasos.pdf","Medir presión arterial invasiva en 5 pasos"),
+m("11_Procedimientos y Accesos Vasculares/XXXX - Rev - Intubacion con ketamina.pdf","Intubación con ketamina"),E.clabsi]],
+["Riñón, electrolitos y ácido-base","Leer gases e ionograma juntos y decidir cuándo dializar.",[E.ab,E.lra,E.k,E.na],[
+m("07_Nefrologia Critica/2020 - Rev - Dialisis peritoneal aguda.pdf","Diálisis peritoneal aguda"),
+m("07_Nefrologia Critica/2018 - Rev - Uso diagnostico exceso de base NEJM.pdf","Uso diagnóstico del exceso de base"),
+m("07_Nefrologia Critica/2016 - Rev - Cuesta SIADH sindrome antidiuresis inapropiada.pdf","SIADH")]],
+["Calidad, pronóstico y ética","Objetivos 7 y 8. Medir lo que hacemos y decidir con la familia.",[E.podium,E.pim,E.consent,E.fam],[
+m("17_Miscelanea/2019 - Protocolo - UCIP puertas abiertas UdeA.pdf","UCIP de puertas abiertas"),
+m("17_Miscelanea/2017 - Rev - Morbilidad cambiando el paradigma outcomes UCIP.pdf","Morbilidad: más allá de la mortalidad"),
+E.nohacer,E.frankel]]
+]},
+neuropediatria:{lab:"Neuropediatría · 2 meses",who:"residente de neuropediatría",unit:"Semana",kit:1,lead:"Ocho semanas vistas desde el sistema nervioso: el niño neurocrítico, lo que el intensivista hace por su cerebro y lo que necesita de ti.",
+obj:["Manejar las alteraciones agudas del sistema nervioso central, incluida la hipertensión endocraneana.","Tratar el estado epiléptico con la secuencia y los tiempos correctos.","Conocer el manejo inicial del trauma craneoencefálico grave.","Aplicar los criterios de muerte encefálica.","Usar sedación, analgesia y relajación sin perder el examen neurológico.","Reconocer los trastornos del sodio y del agua del paciente neurológico."],
+src:"Basado en las competencias de sistema nervioso central del acta de aprendizaje de Cuidado Intensivo Pediátrico, Hospital de San José.",
+b:[KIT,...NUC("b"),
+["Vía aérea y ventilación del paciente neurológico","Intubar sin subir la PIC y ventilar sin dañar el pulmón.",[E.via,
+["11_Procedimientos y Accesos Vasculares/XXXX - Rev - Intubacion con ketamina.pdf","Intubación con ketamina","El viejo mito de la ketamina y la PIC."],E.resp[3]],[E.curvas]],
+["Presión intracraneal y perfusión cerebral","Lo que movemos en la cama para proteger el cerebro.",[E.tce,
+["08_Neurologia Critica/2014 - Rev - Umbrales PPC en TCE PCCM.pdf","Umbrales de presión de perfusión cerebral","Por qué la meta depende de la edad."],
+["08_Neurologia Critica/2013 - Rev - Control PaCO2 en todos los pacientes con TCE.pdf","Control de la PaCO2 en TCE","El ventilador como herramienta neurológica."]],[
+m("08_Neurologia Critica/2020 - Estudio - CREVICE TCE sin monitoreo PIC.pdf","CREVICE: TCE sin monitoreo de PIC"),
+m("08_Neurologia Critica/2016 - RCT - Craniectomia descompresiva en TCE DECRA.pdf","Craniectomía descompresiva en TCE")]],
+["Estado epiléptico","Cada minuto convulsionando cuenta.",[E.status,
+["08_Neurologia Critica/2012 - Guia - Status epileptico.pdf","Guía de estado epiléptico","Definiciones y manejo escalonado."],E.sed],[
+m("12_Farmacologia Sedacion y Analgesia/XXXX - Rev - Minimizar tolerancia y abstinencia en criticos.pdf","Tolerancia y abstinencia a sedantes")]],
+["Infección e inflamación del SNC","Meningitis, encefalitis y encefalitis autoinmune.",[
+["08_Neurologia Critica/2013 - Rev - Encefalitis aguda.pdf","Encefalitis aguda","Abordaje diagnóstico y tratamiento empírico."],
+["06_Sepsis e Infecciones/2010 - Protocolo - Meningitis bacteriana.pdf","Protocolo de meningitis bacteriana","Antibiótico, imágenes y punción en orden."],
+["06_Sepsis e Infecciones/2018 - RCT - Glucocorticoides adyuvantes en meningitis bacteriana.pdf","Esteroides adyuvantes en meningitis","Cuándo sí y cuándo no."]],[
+m("08_Neurologia Critica/2012 - Caso - Kashyape - Ciclofosfamida en encefalitis anti-NMDAR pediatrica - Eur J Paediatr Neurol.pdf","Ciclofosfamida en encefalitis anti-NMDAR"),
+m("06_Sepsis e Infecciones/2013 - Protocolo - Encefalitis.pdf","Protocolo de encefalitis"),
+m("06_Sepsis e Infecciones/XXXX - Rev - Diagnostico diferencial glucosa baja en LCR.pdf","Glucosa baja en LCR: diagnóstico diferencial")]],
+["Agua y sodio en el paciente neurológico","SIADH, diabetes insípida y pérdida cerebral de sal.",[
+["07_Nefrologia Critica/2010 - Protocolo - SIADH diabetes insipida SDR pierde sal.pdf","SIADH, diabetes insípida y pierde sal","Cómo diferenciarlos en la cama."],
+["07_Nefrologia Critica/2016 - Rev - Cuesta SIADH sindrome antidiuresis inapropiada.pdf","Síndrome de antidiuresis inapropiada","Diagnóstico y tratamiento."],
+["07_Nefrologia Critica/2016 - Rev - Robertson Diabetes insipida diagnostico diferencial.pdf","Diabetes insípida: diagnóstico diferencial","Poliuria que no es solo de agua."]],[E.na,
+m("07_Nefrologia Critica/2013 - Rev - Trastornos hipernatremicos en UCI.pdf","Hipernatremia en UCI")]],
+["Después del paro: neuroprotección","Temperatura, oxígeno y presión para el cerebro que sobrevivió al paro.",[E.postparo,
+["09_Cardiologia Critica/XXXX - RCT - TTM Temperatura 33 vs 36 post-RCE adultos.pdf","TTM: 33 vs 36 °C después del paro","El ensayo detrás del control de temperatura."]],[
+m("09_Cardiologia Critica/XXXX - RCT - Hipotermia 33 vs 36 grados adultos.pdf","Hipotermia 33 vs 36 °C"),
+m("14_Reanimacion Trauma y Urgencias/2006 - Rev - Estabilizacion posresucitacion y transporte.pdf","Estabilización posreanimación y transporte")]],
+["Muerte encefálica, delirium y pronóstico","Lo que el neuropediatra aporta en las decisiones difíciles.",[E.muerte,E.delir,
+["15_Escalas Scores y Outcomes/2022 - Cons - PODIUM Falla neurologica.pdf","PODIUM: disfunción neurológica","Cómo se define hoy la falla neurológica."]],[m("08_Neurologia Critica/2012 - Protocolo - Muerte encefalica.pdf","Protocolo de muerte encefálica 2012"),E.fin]],
+["Neuromonitoría a la cabecera","Ecografía, Doppler y el cuidado del niño recién operado de cráneo.",[
+["10_Ecografia Bedside POCUS/XXXX - Modulo - Neuroecografia paciente critico.pdf","Neuroecografía en el paciente crítico","Vaina del nervio óptico, Doppler y línea media."],
+["08_Neurologia Critica/2015 - Estudio - Valores normales Doppler cerebral en ninos.pdf","Valores normales de Doppler cerebral en niños","Para saber qué es anormal."],
+["08_Neurologia Critica/XXXX - Rev - Cuidado paciente con cirugia intracraneal.pdf","Cuidado del paciente con cirugía intracraneal","El posoperatorio neuroquirúrgico."]],[
+E.esc,
+m("08_Neurologia Critica/1999 - Rev - Hemorragia intraparenquimatosa no traumatica.pdf","Hemorragia intraparenquimatosa no traumática")]]
+]},
+cirugia:{lab:"Cirugía pediátrica · 2 meses",who:"residente de cirugía pediátrica",unit:"Semana",kit:1,lead:"Ocho semanas con tu paciente después del quirófano: líquidos, accesos, síndrome compartimental abdominal, trauma pediátrico, pancreatitis, infección, tórax y vía aérea, vistos desde la cama de la UCIP.",
+obj:["Demostrar conocimientos, destrezas y habilidades en la prevención, el diagnóstico, el tratamiento y la rehabilitación del paciente pediátrico quirúrgico críticamente enfermo."],
+src:"Resultado de aprendizaje esperado (RAE) de la rotación Unidad de Cuidados Intensivos Pediátricos, tercer semestre, Especialización en Cirugía Pediátrica, Universidad FUCS.",
+b:[KIT,...NUC("b"),
+["Fisiología perioperatoria y líquidos","Cuánto líquido, de cuál y hasta cuándo.",[
+["01_Libros y Textos de Referencia/2014 - Libro - PCCM Vol 4 - Peri-operative Critical Care.pdf","Pediatric Critical Care Medicine, vol. 4: cuidado perioperatorio","El libro de cabecera de tu rotación."],E.iso,
+["07_Nefrologia Critica/2015 - Rev - Rewa Principios manejo de fluidos.pdf","Principios del manejo de fluidos","Los líquidos como fármaco."]],[
+m("07_Nefrologia Critica/2008 - Rev - Friedman Fluidoterapia de mantenimiento.pdf","Fluidoterapia de mantenimiento"),
+m("05_Hemodinamia Perfusion y Shock/2008 - Estudio - Balance hidrico como biomarcador.pdf","El balance hídrico como biomarcador"),E.iso14]],
+["Monitoría y accesos","Lo que se mide en tu paciente y las líneas que pones con nosotros.",[E.accm,E.cvc,E.art,
+["10_Ecografia Bedside POCUS/2017 - Rev - CVC guiado por ecografia.pdf","Catéter central guiado por ecografía","La técnica que hoy se espera."]],[
+m("11_Procedimientos y Accesos Vasculares/XXXX - Rev - Acceso vascular en neonatos y ninos.pdf","Acceso vascular en neonatos y niños"),
+m("11_Procedimientos y Accesos Vasculares/2012 - Rev - Acceso vascular intraoseo en urgencias.pdf","Acceso intraóseo en urgencias")]],
+["Hipertensión intraabdominal y síndrome compartimental","Medir la presión vesical, reconocer el síndrome a tiempo y saber cuándo descomprimir.",[
+["05_Hemodinamia Perfusion y Shock/2013 - Cons - Kirkpatrick - Hipertension intraabdominal y sindrome compartimental WSACS - Intensive Care Med.pdf","Consenso WSACS 2013","Definiciones, cómo medir la presión intraabdominal y cuándo descomprimir; incluye recomendaciones pediátricas."],
+["05_Hemodinamia Perfusion y Shock/2007 - Rev - Sindrome policompartimental hacia una definicion.pdf","Síndrome policompartimental","Cuando la presión abdominal afecta a todos los órganos."],
+["02_Ventilacion Mecanica/2019 - Rev - Ventilation in intra-abdominal hypertension - Ann Inten Care.pdf","Ventilar con hipertensión intraabdominal","El abdomen también es parte de la mecánica respiratoria."]],[
+m("05_Hemodinamia Perfusion y Shock/2008 - Estudio - Balance hidrico como biomarcador.pdf","El balance hídrico como biomarcador"),
+m("05_Hemodinamia Perfusion y Shock/XXXX - Presentacion - Sindrome policompartimental.pptx","Presentación: síndrome policompartimental"),
+m("05_Hemodinamia Perfusion y Shock/2010 - Rev - Fluid creep el pendulo no ha retrocedido.pdf","Fluid creep"),
+m("05_Hemodinamia Perfusion y Shock/2008 - Rev - Sindrome compartimento orbital en quemados.pdf","Síndrome compartimental orbitario en quemados")]],
+["Trauma pediátrico","Las primeras horas del niño politraumatizado: hemorragia, abdomen, cráneo y quemaduras.",[
+["01_Libros y Textos de Referencia/2018 - Libro - ATLS 10th Ed.pdf","ATLS, 10.ª edición","El lenguaje común con urgencias y cirugía."],
+["14_Reanimacion Trauma y Urgencias/2023 - Cons - Russell - Choque hemorragico en trauma pediatrico - J Trauma Acute Care Surg.pdf","Choque hemorrágico en trauma pediátrico, consenso 2023","Sangre antes que cristaloides, ácido tranexámico y transfusión masiva en niños."],
+["14_Reanimacion Trauma y Urgencias/2023 - Guia - Williams - Trauma cerrado de higado y bazo APSA - J Pediatr Surg.pdf","Trauma de hígado y bazo, guía APSA 2023","Manejo no operatorio según la clínica, no según el grado."],
+["10_Ecografia Bedside POCUS/XXXX - Modulo - Ecografia politrauma EFAST.pdf","Ecografía EFAST en politrauma","Qué buscar y qué no descarta."]],[
+m(E.tce[0],E.tce[1]),
+m("05_Hemodinamia Perfusion y Shock/2018 - Rev - Transfusion en shock hemorragico.pdf","Transfusión en choque hemorrágico, revisión"),
+m("05_Hemodinamia Perfusion y Shock/XXXX - Imagen - Normograma pasos transfusion masiva.png","Pasos de la transfusión masiva (gráfico)"),
+m("07_Nefrologia Critica/XXXX - Guia - Manejo conservador trauma renal.pdf","Manejo conservador del trauma renal"),
+m("08_Neurologia Critica/2012 - Rev - Trauma craneoencefalico pediatrico en UCIP.pdf","Trauma craneoencefálico pediátrico en UCIP"),
+m("14_Reanimacion Trauma y Urgencias/2010 - Protocolo - Quemados.pdf","Protocolo de quemados"),
+m("14_Reanimacion Trauma y Urgencias/2010 - Protocolo - Algoritmo quemados.pdf","Algoritmo de quemados")]],
+["Sepsis quirúrgica e infecciones asociadas a la atención","Del foco abdominal a la infección del sitio operatorio y del catéter.",[E.ssc,
+["06_Sepsis e Infecciones/2009 - Guia - CDC Prevencion infeccion sitio operatorio.pdf","CDC: prevención de infección del sitio operatorio","Lo que depende de ti antes y después de operar."],
+E.clabsi],[
+m("06_Sepsis e Infecciones/2011 - Guia - CDC Prevencion infeccion cateter.pdf","CDC 2011: prevención de infección asociada a catéter"),
+m("06_Sepsis e Infecciones/XXXX - Protocolo - Criterios diagnosticos IACS para Bogota.pdf","Criterios de IAAS para Bogotá"),
+m("06_Sepsis e Infecciones/2010 - Protocolo - Antibioticoterapia empirica en UCIP.pdf","Antibioticoterapia empírica en UCIP"),m(E.feast[0],E.feast[1])]],
+["Tórax: empiema y drenajes","Decidir con el intensivista cuándo drenar, cuándo lisar y cuándo operar.",[
+["06_Sepsis e Infecciones/2005 - Guia - BTS Infecciones pleurales en pediatria.pdf","BTS: infección pleural en niños","Clasificación y conducta escalonada."],
+["06_Sepsis e Infecciones/2005 - Rev - Terapia medica vs quirurgica para empiemas.pdf","Empiema: manejo médico vs quirúrgico","La pregunta de siempre en la ronda conjunta."],
+["11_Procedimientos y Accesos Vasculares/2015 - Rev - Sistemas drenaje pleural manejo.pdf","Sistemas de drenaje pleural","Cómo funciona y cómo leer la trampa de agua."]],[
+m("11_Procedimientos y Accesos Vasculares/2002 - RCT - Urokinasa pleural en derrames pediatricos.pdf","Uroquinasa pleural en derrames pediátricos"),
+m("06_Sepsis e Infecciones/2008 - Guia - AEP Derrame pleural paraneumonico pediatria.pdf","AEP: derrame pleural paraneumónico"),
+m("11_Procedimientos y Accesos Vasculares/2005 - Estudio - Neumatoceles en empiema postneumonico.pdf","Neumatoceles en empiema posneumónico")]],
+["Analgesia, vía aérea y extubación","Un posoperatorio sin dolor y una extubación que no falle.",[E.sed,E.via,E.lib,
+["12_Farmacologia Sedacion y Analgesia/XXXX - Estudio - Dexametasona prevencion edema subglotico postextubacion.pdf","Dexametasona y edema subglótico","Prevenir el estridor posextubación."]],[
+m("01_Libros y Textos de Referencia/2015 - Libro - Actualización en Anestesia Pediátrica WFSA.pdf","Actualización en anestesia pediátrica, WFSA"),
+m("12_Farmacologia Sedacion y Analgesia/XXXX - Meta - Corticosteroides para prevencion reintubacion.pdf","Corticoides para prevenir reintubación"),
+m("11_Procedimientos y Accesos Vasculares/2010 - Protocolo - Cuidados traqueostomia en nino.pdf","Cuidados de la traqueostomía")]],
+["Pancreatitis, intestino y nutrición","Pancreatitis aguda, falla intestinal, sangrado digestivo y cómo alimentar al niño operado.",[
+["13_Nutricion Metabolismo y Endocrinologia/2018 - Guia - Abu-El-Haija - Pancreatitis aguda pediatrica NASPGHAN - J Pediatr Gastroenterol Nutr.pdf","Pancreatitis aguda en niños, guía NASPGHAN","Diagnóstico con 2 de 3 criterios, líquidos en las primeras 24 horas y nutrición enteral temprana."],
+["13_Nutricion Metabolismo y Endocrinologia/2017 - Rev - Falla intestinal pediatrica.pdf","Falla intestinal pediátrica","Del intestino corto a la nutrición parenteral prolongada."],E.npt],[
+m("13_Nutricion Metabolismo y Endocrinologia/XXXX - Rev - ERCP en enfermedades pancreaticas ninos.pdf","Enfermedad pancreática en niños y CPRE"),
+m("13_Nutricion Metabolismo y Endocrinologia/2013 - Protocolo - Hemorragia digestiva alta.pdf","Protocolo de hemorragia digestiva alta"),
+m("13_Nutricion Metabolismo y Endocrinologia/2013 - Protocolo - Nutricion enteral.pdf","Protocolo de nutrición enteral"),
+m("13_Nutricion Metabolismo y Endocrinologia/XXXX - RS - Uso volumen residual gastrico nutricion enteral.pdf","Volumen residual gástrico en nutrición enteral"),
+m("17_Miscelanea/XXXX - Estudio - Morbilidad y mortalidad colostomia en ninos.pdf","Morbimortalidad de la colostomía en niños")]]
+]},
+fellow:{lab:"Fellow UCIP · 3 meses",who:"fellow de UCIP",unit:"Semana",kit:1,lead:"Doce semanas: el núcleo de gases, ventilación, choque y monitoría en nivel avanzado, más los ensayos, consensos y la fisiología que hacen la diferencia en una UCIP a 2.600 m.",
+obj:["Integrar fisiología respiratoria, cardiovascular y renal en la cabecera del paciente.","Discutir con criterio los ensayos clínicos que definieron la práctica actual.","Dominar los consensos vigentes de SDRA, sepsis y disfunción orgánica pediátrica.","Entender la fisiología de la altura y su efecto en nuestros pacientes.","Llevar una pregunta clínica a un proyecto de investigación."],
+src:"Ruta de profundización para fellows de la especialización en cuidado intensivo pediátrico. Rotación de tres meses.",
+b:[KIT,
+["Fisiología respiratoria","La base de todo lo que viene.",[
+["01_Libros y Textos de Referencia/2017 - Libro - Nunn Applied Respiratory Physiology 8th ed.pdf","Nunn, Applied Respiratory Physiology","Los capítulos de mecánica e intercambio gaseoso."],
+["02_Ventilacion Mecanica/XXXX - Fis - Mecanica respiratoria en ninos.pdf","Mecánica respiratoria en niños","Lo que cambia con la edad."],
+["04_SDRA y Falla Respiratoria Aguda/XXXX - Fis - Intercambio gaseoso en SDRA.pdf","Intercambio gaseoso en SDRA","Shunt, espacio muerto y V/Q."]],[
+m("04_SDRA y Falla Respiratoria Aguda/2023 - Rev - Petersson, Glenny - Intercambio gaseoso en el pulmon - Semin Respir Crit Care Med.pdf","Gas exchange in the lung"),
+m("02_Ventilacion Mecanica/1958 - Fisio - Mechanics of Respiration and Lung Volumens in Normal Children 5-17 yo - Pediatrics.pdf","Mecánica y volúmenes pulmonares en niños sanos, 1958")]],
+nb("gases","a",1),
+nb("vm","a",1),
+["SDRA: ensayos y consensos","Léelos completos, con suplemento, y busca sus críticas.",[E.sdra,E.arma,E.amato,
+["04_SDRA y Falla Respiratoria Aguda/2018 - Estudio - PARDIE Incidencia y epidemiologia P-SDRA.pdf","PARDIE: epidemiología del SDRA pediátrico","El estudio internacional que dio datos a PALICC-2."]],[
+m("04_SDRA y Falla Respiratoria Aguda/2023 - Cons - PALICC-2 suplemento.pdf","PALICC-2, suplemento"),
+E.prospect,
+m("04_SDRA y Falla Respiratoria Aguda/2017 - RCT - ART Reclutamiento pulmonar y PEEP en SDRA.pdf","ART 2017: reclutamiento y PEEP"),
+m("04_SDRA y Falla Respiratoria Aguda/2026 - Estudio - Soydan - Oxygenation distension index (ODI) vs OI en PARDS - Eur J Pediatr.pdf","Índice de oxigenación-distensión (ODI) vs IO")]],
+["Alto flujo, VNI y alta frecuencia","El soporte antes y después del tubo convencional.",[
+["03_Soporte Respiratorio No Invasivo y Alto Flujo/2013 - Fis - Milesi - HFNC es CPAP en lactantes.pdf","Milesi: ¿el alto flujo es CPAP en lactantes?","La fisiología del alto flujo."],
+["03_Soporte Respiratorio No Invasivo y Alto Flujo/2023 - Rev - Definir VNI en pediatria.pdf","Definir la VNI en pediatría","Hablar el mismo idioma para investigar."],
+["02_Ventilacion Mecanica/2021 - Meta - HFVO in children SR & Meta-analysis - Ped Pulmo.pdf","VAFO en niños: revisión sistemática","Lo que sabemos de la alta frecuencia en pediatría."],
+["02_Ventilacion Mecanica/2013 - RCT - OSCILLATE- HFOV in Early ARDS - NEJM.pdf","OSCILLATE 2013","VAFO temprana en SDRA del adulto."]],[
+m("02_Ventilacion Mecanica/2013 - RCT - OSCAR- HFOV in Acute ARDS - NEJM.pdf","OSCAR 2013"),
+m("02_Ventilacion Mecanica/2014 - Fisio - Rimensberger -New Generation HFOV Working Principles on Performance - Res Care.pdf","Rimensberger: VAFO de nueva generación"),
+m("03_Soporte Respiratorio No Invasivo y Alto Flujo/2023 - Rev - VNI en P-SDRA pediatrico.pdf","VNI en SDRA pediátrico")]],
+nb("choque","a",1),
+nb("mon","a",1),
+["Corazón, ventrículo derecho y soporte mecánico","La interacción corazón-pulmón y cuándo pensar en ECMO.",[
+["04_SDRA y Falla Respiratoria Aguda/XXXX - Rev - Interacciones cardiopulmonares en IPA.pdf","Interacciones cardiopulmonares","Lo que la presión positiva le hace al corazón."],
+["09_Cardiologia Critica/2017 - Rev - Zochios Ventriculo derecho en SDRA.pdf","Ventrículo derecho en SDRA","El ventrículo que más sufre con el ventilador."],
+["09_Cardiologia Critica/2014 - Rev - Falla ventricular derecha en UCI.pdf","Falla ventricular derecha en UCI","Diagnóstico y manejo."]],[
+E.elso,
+m("09_Cardiologia Critica/XXXX - Rev - ECMO oxigenacion por membrana extracorporea.pdf","ECMO"),
+m("09_Cardiologia Critica/XXXX - Cons - Soporte circulatorio mecanico en ninos PCICS ELSO.pdf","Soporte circulatorio mecánico en niños, PCICS y ELSO"),
+m("05_Hemodinamia Perfusion y Shock/2019 - Rev - Reconsiderando vasopresores en shock cardiogenico.pdf","Vasopresores en choque cardiogénico")]],
+["Riñón y terapia de reemplazo renal","Lesión renal, cuándo dializar y cómo anticoagular el circuito.",[E.lra,
+["01_Libros y Textos de Referencia/2018 - Libro - Critical Care Nephrology and Renal Replacement Therapy.pdf","Critical Care Nephrology and Renal Replacement Therapy","El texto de referencia."],
+["07_Nefrologia Critica/XXXX - RCT - Estrategias inicio terapia reemplazo renal.pdf","Cuándo iniciar terapia de reemplazo renal","El momento del inicio."]],[
+m("07_Nefrologia Critica/XXXX - RCT - Citrato regional en TRRC.pdf","Citrato regional en TRRC"),
+m("07_Nefrologia Critica/2010 - Rev - Cloro en cuidado critico bench-to-bedside.pdf","El cloro en cuidado crítico"),
+m("01_Libros y Textos de Referencia/2019 - Libro - Critical Care Pediatric Nephrology and Dialysis.pdf","Critical Care Pediatric Nephrology and Dialysis")]],
+["Neurocrítico y sedación","El cerebro del paciente crítico, también del que no tiene TCE.",[E.tce,
+["08_Neurologia Critica/2014 - Rev - Umbrales PPC en TCE PCCM.pdf","Umbrales de presión de perfusión cerebral","Por qué la meta depende de la edad."],E.sed,E.delir],[
+m("08_Neurologia Critica/2020 - Estudio - CREVICE TCE sin monitoreo PIC.pdf","CREVICE: TCE sin monitoreo de PIC"),
+m("12_Farmacologia Sedacion y Analgesia/2019 - Rev - Tolerancia opiaceos en enfermedad critica.pdf","Tolerancia a opiáceos en enfermedad crítica"),
+m(E.postparo[0],E.postparo[1])]],
+["La altura","Nuestra unidad funciona a 2.600 m: esto cambia la fisiología y los números.",[
+["17_Miscelanea/2003 - Fis - West PaO2 en altitud.pdf","West: PaO2 en la altura","La fisiología clásica."],
+["17_Miscelanea/2001 - Cons - Consenso altitud en ninos.pdf","Consenso de altura en niños","Valores y recomendaciones pediátricas."],
+["17_Miscelanea/2020 - Estudio - Efectos altitud en FR y SpO2 en lactantes.pdf","Altura, FR y SpO2 en lactantes","Lo normal cambia con la altura."]],[
+m("17_Miscelanea/2026 - Estudio - Getu - Adaptacion humana altitud Andino Tibetano Etiope.pdf","Adaptación humana a la altura: andinos, tibetanos y etíopes"),
+m("01_Libros y Textos de Referencia/2025 - Libro - TOMO 1 - Villena & Gonzales - Adaptación Humana a la Altura 1ed.pdf","Villena y Gonzales, Adaptación humana a la altura, tomo 1")]],
+["Disfunción orgánica, pronóstico e investigación","De la pregunta de la ronda al manuscrito.",[E.podium,E.pim,
+["16_Estadistica Investigacion y Redaccion/2022 - Rev - Dwivedi - J Investig Med - How to write statistical analysis.pdf","Cómo escribir el análisis estadístico","La sección que más devuelven los revisores."],
+["01_Libros y Textos de Referencia/2022 - Libro - Análisis Secundarios de Historias Clínicas.pdf","Análisis secundarios de historias clínicas","Investigar con lo que ya registramos."]],[
+m("15_Escalas Scores y Outcomes/1996 - Estudio - Pollack PRISM III actualizado.pdf","PRISM III"),
+m("17_Miscelanea/XXXX - Ref - Plantilla CARE reporte de casos.pdf","Plantilla CARE de reporte de caso"),
+m("16_Estadistica Investigacion y Redaccion/XXXX - Rev - Claves para escribir articulo cientifico 2.pdf","Claves para escribir un artículo científico"),
+m("17_Miscelanea/2027 - Estudio - Jabornisky - SPREAD PED recursos de UCIP en Iberolatinoamerica - Lancet Reg Health Am.pdf","SPREAD PED: recursos de las UCIP en Iberolatinoamérica"),E.frankel]]
+]},
+eco:{lab:"Fellow · ultrasonido",who:"fellow en el módulo de ultrasonido",unit:"Módulo",kit:0,lead:"El módulo adicional de ecografía a la cabecera: de encender el equipo a guiar una punción, en cinco módulos.",
+obj:["Conocer los fundamentos físicos y el manejo del equipo de ecografía.","Realizar e interpretar la ecografía pulmonar y de vía aérea.","Evaluar función cardiaca y volemia con ecocardiografía focalizada.","Guiar por ecografía los accesos vasculares y otros procedimientos.","Aplicar la ecografía en el politrauma y en el paciente neurocrítico."],
+src:"Ruta del módulo adicional de ultrasonido para fellows de UCIP.",
+b:[
+["Fundamentos y equipo","Física básica, perillas y cómo aprender la técnica.",[
+["10_Ecografia Bedside POCUS/XXXX - Modulo - Introduccion ecografia bedside.pdf","Introducción a la ecografía a la cabecera","Qué preguntas responde y cuáles no."],
+["10_Ecografia Bedside POCUS/XXXX - Modulo - Fundamentos basicos ecografia.pdf","Fundamentos básicos de ecografía","Física, transductores y artefactos."],
+["10_Ecografia Bedside POCUS/XXXX - Rev - Ecografia a pie de cama formacion pediatras.pdf","Ecografía a pie de cama: formación de pediatras","Cómo se aprende y se certifica."],E.pocus],[
+m("01_Libros y Textos de Referencia/2019 - Libro - Soni, Arntfield & Kori - Point of Care Ultrasound 2nd ed.pdf","Soni, Point of Care Ultrasound, 2.ª ed."),
+m("01_Libros y Textos de Referencia/2013 - Libro - Pediatric Emergency Critical Care Ultrasound.pdf","Pediatric Emergency Critical Care Ultrasound"),
+m("01_Libros y Textos de Referencia/2021 - Manual operativo - Ultrasonido - Drager Venue Go.pdf","Manual del equipo de la unidad")]],
+["Pulmón y vía aérea","El órgano donde la ecografía más cambió la práctica.",[
+["10_Ecografia Bedside POCUS/XXXX - Modulo - Ecografia toracica y via aerea.pdf","Ecografía torácica y de vía aérea","Líneas A y B, deslizamiento y consolidación."],
+["10_Ecografia Bedside POCUS/2018 - Rev - Ecografia pulmonar.pdf","Ecografía pulmonar","Revisión de los patrones y su lectura."],
+["10_Ecografia Bedside POCUS/XXXX - Rev - Ecografia pulmonar POCUS.pdf","Ecografía pulmonar POCUS","Protocolos de exploración."]],[
+m("10_Ecografia Bedside POCUS/XXXX - Rev - Ecografia bedside diagnostica en agudo.pdf","Ecografía diagnóstica en el paciente agudo")]],
+["Corazón y volemia","Función, derrame y respuesta a fluidos.",[
+["10_Ecografia Bedside POCUS/2016 - Rev - Ecocardiografia focalizada en UCIP.pdf","Ecocardiografía focalizada en UCIP","Las ventanas y preguntas básicas."],
+["10_Ecografia Bedside POCUS/XXXX - Guia - Recomendaciones POCUS cardiaco.pdf","Recomendaciones de POCUS cardiaco","Qué se espera que evalúe el intensivista."],
+["10_Ecografia Bedside POCUS/2019 - Rev - Ecografia evaluacion vena cava inferior.pdf","Vena cava inferior","Lo que dice y sus límites."]],[
+m("10_Ecografia Bedside POCUS/XXXX - Modulo - Ecocardiografia basica y avanzada.pdf","Ecocardiografía básica y avanzada"),
+m("09_Cardiologia Critica/2018 - Rev - Funcion ventricular izquierda UCIP UCIN.pdf","Función ventricular izquierda en UCIP y UCIN"),
+m("01_Libros y Textos de Referencia/2025 - Libro - Lanspa, Levinson - Echocardiography and Ultrasonography in the ICU - Springer.pdf","Lanspa y Levinson, Echocardiography and Ultrasonography in the ICU")]],
+["Procedimientos ecoguiados","Accesos vasculares y punciones con la aguja a la vista.",[
+["10_Ecografia Bedside POCUS/XXXX - Modulo - Procedimientos ecoguiados.pdf","Procedimientos ecoguiados","Técnica en plano y fuera de plano."],
+["10_Ecografia Bedside POCUS/2017 - Rev - CVC guiado por ecografia.pdf","Catéter central guiado por ecografía","El estándar actual."],
+["10_Ecografia Bedside POCUS/2001 - Guia - ASE Accesos vasculares guiados por ecografia.pdf","ASE: accesos vasculares guiados por ecografía","Recomendaciones formales."]],[
+m("10_Ecografia Bedside POCUS/XXXX - Meta - CVC subclavio guiado por ecografia.pdf","Subclavio guiado por ecografía"),
+m("10_Ecografia Bedside POCUS/XXXX - Guia - Accesos vasculares ecoguiados.pdf","Guía de accesos vasculares ecoguiados")]],
+["Trauma y neuro","EFAST, vaina del nervio óptico y Doppler transcraneal.",[
+["10_Ecografia Bedside POCUS/XXXX - Modulo - Ecografia politrauma EFAST.pdf","Ecografía EFAST en politrauma","Qué buscar y qué no descarta."],
+["10_Ecografia Bedside POCUS/XXXX - Modulo - Neuroecografia paciente critico.pdf","Neuroecografía en el paciente crítico","Nervio óptico, Doppler y línea media."],
+["08_Neurologia Critica/2015 - Estudio - Valores normales Doppler cerebral en ninos.pdf","Valores normales de Doppler cerebral en niños","Para saber qué es anormal."]],[]]
+]}};
+const PROC=["Intubación orotraqueal","Catéter venoso central","Línea arterial","Toracostomía de drenaje cerrado","Presión intraabdominal (vesical)","Reanimación cardiopulmonar","Ajuste del ventilador","Cardioversión","Ecografía a la cabecera"];
+const QZ_ALL=[
+["Gases","Niño sano en Bogotá: pH 7,42, PaCO2 32 mmHg, HCO3 21 mmol/L. ¿Cómo lo lees?",["Normal","Alcalosis respiratoria crónica compensada por la altura","Acidosis metabólica compensada","Alcalosis metabólica"],1,"Es lo habitual a 2.600 m, no lo normal: la hipoxia hipobárica aumenta la ventilación y el riñón compensa bajando el bicarbonato. Lee “Gasimetría en la altura”."],
+["Gases","Tras reanimar con grandes volúmenes de solución salina aparece acidosis metabólica con brecha aniónica normal. ¿Causa más probable?",["Acidosis láctica","Cetoacidosis","Acidosis hiperclorémica","Insuficiencia renal aguda"],2,"El cloro de la solución salina baja la diferencia de iones fuertes. Lee “Ácido-base y electrolitos integrados, NEJM” y, si vas a fondo, el método de Stewart."],
+["Ventilación","¿Cómo se calcula la presión de distensión (driving pressure)?",["Presión pico menos PEEP","Presión meseta menos PEEP","Presión media menos PEEP","Presión pico menos presión meseta"],1,"Presión meseta (pausa inspiratoria) menos PEEP. Pico menos meseta refleja la resistencia de la vía aérea. Lee “Driving pressure y sobrevida”."],
+["Ventilación","Sospechas atrapamiento aéreo en un asmático ventilado. ¿Cómo mides la auto-PEEP?",["Con una pausa inspiratoria","Con una pausa espiratoria","Con la presión pico","Con la capnografía"],1,"La pausa al final de la espiración deja equilibrar la presión alveolar con la del circuito. Lee “Curvas del ventilador” y “Asincronías”."],
+["Choque","Con los criterios Phoenix, ¿qué convierte una sepsis en choque séptico?",["Necesitar más de 40 mL/kg de líquidos","Al menos 1 punto cardiovascular: hipotensión grave para la edad, lactato mayor de 5 mmol/L o necesidad de vasoactivos","Taquicardia y llenado capilar lento","Cualquier lactato mayor de 2 mmol/L"],1,"Phoenix define choque séptico como sepsis con al menos un punto cardiovascular en el score. Los signos de SIRS ya no definen sepsis. Lee el consenso Phoenix 2024."],
+["Monitoría","¿Qué tan bien predice la PVC aislada la respuesta a los líquidos?",["Muy bien, es el estándar","Mal: es una medida estática de presión, no de respuesta","Solo es útil en lactantes","Solo es útil si es mayor de 12"],1,"Las mediciones estáticas predicen mal; los índices dinámicos y las maniobras como la elevación pasiva de piernas funcionan mejor. Lee “¿Medir la PVC para guiar los líquidos?”."],
+["Monitoría","Saturación venosa central normal, pero gap venoarterial de CO2 mayor de 6 mmHg. ¿Qué sugiere?",["Flujo sanguíneo insuficiente para el metabolismo","Hiperventilación","Muestras mal tomadas, sin significado","Exceso de líquidos"],0,"Un gap de CO2 elevado sugiere que el gasto cardiaco no alcanza a lavar el CO2 tisular, aun con una saturación venosa aceptable. Lee “Delta de PCO2 venoarterial”."],
+["Respiratorio","Lactante con bronquiolitis y SpO2 de 94 % al aire ambiente. ¿Qué está indicado de rutina según la guía de la AAP?",["Salbutamol inhalado","Corticoide sistémico","Cuidado de soporte, sin broncodilatadores ni esteroides de rutina","Radiografía de tórax"],2,"La guía AAP 2014 recomienda no usar de rutina broncodilatadores, epinefrina ni corticoides, y no pedir radiografía ni laboratorios de rutina. Menos es más."],
+["Sangre","Niño estable en UCIP, sin sangrado ni cardiopatía cianosante, con hemoglobina de 7,5 g/dL. Según TAXI:",["Transfundir para llevarlo a 10 g/dL","No transfundir: el umbral en el niño estable es 7 g/dL","Transfundir si la SvcO2 es menor de 70 %","Transfundir antes de cualquier procedimiento"],1,"TAXI recomienda no transfundir glóbulos rojos con hemoglobina de 7 g/dL o más en el niño crítico estable. Las excepciones son poblaciones específicas: cardiopatías, sangrado activo, choque no controlado."],
+["Neuro","TCE grave en un niño de 6 años. ¿Qué meta de presión de perfusión cerebral sugiere la guía de 2019?",["Más de 70 mmHg","Entre 40 y 50 mmHg como mínimo, más baja en lactantes y más alta en adolescentes","Más de 20 mmHg","No hay meta, solo PIC menor de 20"],1,"La 3.ª edición sugiere mantener la PPC en al menos 40 mmHg, con una meta entre 40 y 50 mmHg que varía con la edad. Bolo de salino al 3 %: 2 a 5 mL/kg."],
+["Cirugía","Adolescente con pancreatitis. ¿Cuántos de estos criterios necesitas para el diagnóstico: dolor compatible, amilasa o lipasa 3 veces el límite, imagen compatible?",["Los 3","2 de 3","Solo la lipasa elevada","Solo la imagen"],1,"La guía NASPGHAN usa los criterios INSPPIRE: 2 de 3. Además, líquidos cristaloides adecuados en las primeras 24 horas y nutrición enteral tan pronto la tolere."],
+["Cirugía","Posoperatorio abdominal con balance muy positivo, oliguria y presión vesical que sube. ¿Qué buscas?",["Íleo simple","Hipertensión intraabdominal o síndrome compartimental abdominal","Sobredosis de opioides","Insuficiencia suprarrenal"],1,"Mide la presión intraabdominal de forma seriada. El consenso WSACS define el síndrome compartimental como presión intraabdominal elevada con disfunción orgánica nueva; en niños los umbrales son más bajos que en adultos."],
+["Gases", "Gas arterial con pH 7,25, PaCO2 60 mmHg y HCO3 26 mmol/L en un lactante con bronquiolitis. ¿Qué es?", ["Acidosis respiratoria aguda", "Acidosis metabólica", "Acidosis respiratoria crónica compensada", "Alcalosis metabólica"], 0, "La PaCO2 alta explica la acidemia y el bicarbonato casi no ha subido: es aguda. En la crónica el riñón retiene bicarbonato y el pH se acerca a lo normal."],
+["Gases", "Acidosis metabólica con brecha aniónica elevada en un niño en choque. ¿Qué buscas primero?", ["Lactato", "Cloro", "Calcio", "Magnesio"], 0, "Con brecha aniónica elevada piensa en los ácidos no medidos: lactato, cetonas, tóxicos y falla renal. En choque, el lactato es lo primero."],
+["Gases", "¿Qué refleja mejor la ventilación alveolar?", ["La SpO2", "La PaO2", "La PaCO2", "El pH"], 2, "La PaCO2 depende directamente de la ventilación alveolar. La oxigenación (PaO2, SpO2) depende sobre todo de la FiO2, la PEEP y la relación ventilación-perfusión."],
+["Gases", "A 2.600 m, ¿por qué la PaO2 de un niño sano es más baja que a nivel del mar?", ["Porque la FiO2 del aire es menor", "Porque la presión barométrica es menor y baja la presión inspirada de oxígeno", "Porque hay más shunt", "Porque la hemoglobina es más alta"], 1, "La FiO2 sigue siendo 0,21. Lo que cae es la presión barométrica y con ella la presión inspirada y alveolar de oxígeno."],
+["Ventilación", "En modo de volumen control, la presión pico sube y la meseta no cambia. ¿Qué piensas?", ["Problema de distensibilidad", "Aumento de la resistencia: tubo obstruido, secreciones o broncoespasmo", "Neumotórax", "Sobredistensión"], 1, "La diferencia pico-meseta refleja la resistencia de la vía aérea. Si también subiera la meseta, el problema sería de distensibilidad."],
+["Ventilación", "¿Qué mejora más directamente la oxigenación en un paciente ventilado?", ["Subir la frecuencia respiratoria", "Subir la PEEP o la FiO2", "Bajar el tiempo inspiratorio", "Subir el flujo"], 1, "La oxigenación depende de la FiO2 y de la presión media de la vía aérea, que sube con la PEEP. La frecuencia y el volumen mueven sobre todo la PaCO2."],
+["Ventilación", "¿En qué paciente la constante de tiempo espiratoria es más larga?", ["SDRA", "Asma o bronquiolitis obstructiva", "Edema pulmonar", "Fibrosis"], 1, "La constante de tiempo es resistencia por distensibilidad. En la obstrucción la resistencia alta la alarga y hay riesgo de atrapamiento si el tiempo espiratorio es corto."],
+["Ventilación", "Niño ventilado que se desatura de golpe. ¿Qué haces primero?", ["Subir la PEEP", "Sacarlo del ventilador y ventilar con bolsa mientras buscas la causa", "Pedir una radiografía", "Aumentar la sedación"], 1, "Separa al paciente del ventilador y ventila con bolsa: si mejora, el problema es la máquina o el circuito. Luego descarta desplazamiento u obstrucción del tubo, neumotórax y falla del equipo."],
+["Ventilación", "Según PALICC-2, ¿cómo se clasifica la gravedad del SDRA pediátrico en un niño ventilado?", ["Con la PaO2/FiO2", "Con el índice de oxigenación (o el de saturación)", "Con la radiografía", "Con la presión pico"], 1, "PALICC-2 usa el índice de oxigenación, o el índice de saturación cuando no hay gases, en el paciente con ventilación invasiva."],
+["Choque", "Niño con choque séptico que sigue hipotenso. ¿Qué te dice que puedes empezar el vasoactivo por vena periférica?", ["Nunca se puede", "Se puede mientras consigues un acceso central, vigilando el sitio", "Solo si es dopamina", "Solo con vasopresina"], 1, "La evidencia reciente en niños muestra que el vasoactivo diluido por vena periférica es seguro mientras se vigila el sitio. No hay que retrasarlo por falta de un catéter central."],
+["Choque", "Choque frío con extremidades frías, llenado lento y presión conservada. ¿Qué fármaco tiene más sentido?", ["Norepinefrina", "Epinefrina", "Vasopresina", "Fenilefrina"], 1, "En el choque frío predomina el bajo gasto: la epinefrina aporta efecto inotrópico. La norepinefrina se prefiere cuando predomina la vasodilatación."],
+["Choque", "¿Qué mostró el ensayo FEAST?", ["Los bolos reducen la mortalidad en niños africanos con mala perfusión", "Los bolos aumentaron la mortalidad frente a no darlos", "Los coloides son mejores que los cristaloides", "No hubo diferencia en ningún desenlace"], 1, "En FEAST, los bolos de albúmina o salino aumentaron la mortalidad a las 48 horas frente al grupo sin bolo, en niños con fiebre y mala perfusión."],
+["Monitoría", "¿Qué significa un lactato que no baja a pesar de una presión arterial normal?", ["Que el paciente está bien", "Que la perfusión tisular puede seguir comprometida o hay otra causa de hiperlactatemia", "Que es un error de laboratorio", "Que hay que dar bicarbonato"], 1, "La presión arterial no garantiza el flujo. Un lactato persistente obliga a revisar el gasto y la perfusión, y otras causas como la epinefrina o la disfunción hepática."],
+["Monitoría", "Línea arterial con curva amortiguada. ¿Qué pasa con la presión sistólica que lees?", ["Se sobreestima", "Se subestima", "No cambia", "Se vuelve cero"], 1, "La curva amortiguada, por burbujas, coágulos o tubos blandos, subestima la sistólica y sobreestima la diastólica. La media es la más confiable."],
+["Sepsis", "Niño con fiebre y SIRS pero sin disfunción orgánica. Con Phoenix, ¿tiene sepsis?", ["Sí, porque tiene SIRS", "No: sepsis requiere al menos 2 puntos de disfunción orgánica en el score Phoenix", "Sí, si tiene leucocitosis", "Solo si el hemocultivo es positivo"], 1, "Phoenix abandonó los criterios de SIRS. Sepsis es infección sospechada con al menos 2 puntos en el score, por disfunción respiratoria, cardiovascular, de coagulación o neurológica."],
+["Sepsis", "Choque séptico. ¿Cuándo das el antibiótico?", ["Después del hemocultivo, aunque se demore horas", "Lo antes posible, idealmente en la primera hora, tras tomar cultivos sin retrasarlo", "Cuando llegue la procalcitonina", "Al confirmar el foco"], 1, "En el choque séptico el antibiótico se da en la primera hora. Los cultivos se toman antes solo si no retrasan la dosis."],
+["Respiratorio", "Lactante en alto flujo por bronquiolitis. ¿Qué te indica que está fallando?", ["SpO2 de 93 %", "Persistencia o aumento del trabajo respiratorio, apneas o acidosis respiratoria a pesar del soporte", "Fiebre", "Rinorrea abundante"], 1, "El fracaso se ve en la clínica: más trabajo respiratorio, apneas, alteración de la conciencia o acidosis respiratoria. Defínelo temprano para escalar a tiempo."],
+["Respiratorio", "Crisis asmática grave que no responde al salbutamol inhalado. ¿Qué agregas?", ["Antibiótico", "Sulfato de magnesio intravenoso y corticoide sistémico", "Furosemida", "Teofilina como primera opción"], 1, "El sulfato de magnesio intravenoso y el corticoide sistémico son los siguientes escalones. La intubación del asmático es de alto riesgo y se evita mientras se pueda."],
+["Neuro", "Signos de herniación inminente en un TCE grave. ¿Qué medida temporal es aceptable?", ["Hiperventilación breve mientras se instaura el tratamiento definitivo", "Bolo de dextrosa", "Hipotermia profunda", "Retirar la sedación"], 0, "La hiperventilación profiláctica no se recomienda, pero una hiperventilación breve es un puente aceptable ante herniación, junto con osmoterapia y la evaluación neuroquirúrgica."],
+["Neuro", "Estado epiléptico: a los 5 minutos de convulsión, ¿qué das primero?", ["Fenitoína", "Una benzodiacepina", "Levetiracetam", "Propofol"], 1, "La primera línea es una benzodiacepina. Si persiste después de dos dosis, sigue una segunda línea como levetiracetam, fenitoína o valproato."],
+["Líquidos", "Niño con TCE que recibe líquidos hipotónicos de mantenimiento. ¿Qué riesgo corre?", ["Hipernatremia", "Hiponatremia y edema cerebral", "Hipercalemia", "Alcalosis"], 1, "El paciente neurológico tiene secreción aumentada de ADH. Los líquidos hipotónicos causan hiponatremia, que empeora el edema cerebral. Usa isotónicos."],
+["Sangre", "¿Cuál es el riesgo de transfundir de más en el niño crítico?", ["Ninguno si la hemoglobina queda alta", "Sobrecarga de volumen, lesión pulmonar por transfusión e infecciones, sin beneficio demostrado", "Solo el costo", "Hipoglucemia"], 1, "Transfundir por encima del umbral no mejora los desenlaces y expone a sobrecarga circulatoria, lesión pulmonar aguda relacionada con la transfusión y otras complicaciones."],
+["Sedación", "¿Qué escala usas para valorar el delirium en el niño crítico?", ["Glasgow", "Cornell (CAPD)", "COMFORT para dolor", "Ramsay"], 1, "La escala Cornell de delirium pediátrico (CAPD) es la más usada para tamizar delirium en la UCIP. COMFORT mide sedación y malestar."],
+["Cirugía", "Trauma pediátrico con hemorragia. ¿Qué evitas en la reanimación?", ["Dar sangre temprano", "Grandes volúmenes de cristaloides", "El ácido tranexámico", "Controlar el sangrado"], 1, "Los cristaloides en exceso diluyen la coagulación y empeoran el sangrado. La prioridad es controlar la hemorragia y reanimar con sangre."]];
+const QZ=(()=>{const d=new Date(),seed=d.getFullYear()*12+d.getMonth();let a=seed>>>0;const rnd=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const sh=arr=>{const r=arr.slice();for(let k=r.length-1;k>0;k--){const m=Math.floor(rnd()*(k+1));[r[k],r[m]]=[r[m],r[k]]}return r};
+  return sh(QZ_ALL.map((q,k)=>k)).slice(0,12).map(k=>{const q=QZ_ALL[k],ord=sh(q[2].map((o,n)=>n));return[q[0],q[1],ord.map(n=>q[2][n]),ord.indexOf(q[3]),q[4]]})})();
+const FIND={
+"Bronquiolitis": [
+"03_Soporte Respiratorio No Invasivo y Alto Flujo/2014 - Guia - Ralston - Bronquiolitis AAP - Pediatrics.pdf",
+"03_Soporte Respiratorio No Invasivo y Alto Flujo/2016 - Rev - Bronquiolitis viral en ninos NEJM.pdf",
+"03_Soporte Respiratorio No Invasivo y Alto Flujo/2024 - RCT - HFNC vs CPAP en bronquiolitis.pdf",
+"03_Soporte Respiratorio No Invasivo y Alto Flujo/XXXX - RS - Cuando dar oxigeno a ninos en altitud.pdf"
+],
+"Choque séptico": [
+"06_Sepsis e Infecciones/2026 - Guia - Weiss - Surviving Sepsis Campaign ninos 2026 - Pediatr Crit Care Med.pdf",
+"06_Sepsis e Infecciones/2024 - Cons - Schlapbach - Phoenix criterios de sepsis y choque septico pediatrico - JAMA.pdf",
+"05_Hemodinamia Perfusion y Shock/2011 - RCT - FEAST Mortalidad bolo fluido ninos africanos NEJM.pdf",
+"05_Hemodinamia Perfusion y Shock/2026 - RS - Seguridad vasoactivos perifericos pediatria.pdf"
+],
+"Trauma": [
+"14_Reanimacion Trauma y Urgencias/2023 - Cons - Russell - Choque hemorragico en trauma pediatrico - J Trauma Acute Care Surg.pdf",
+"14_Reanimacion Trauma y Urgencias/2023 - Guia - Williams - Trauma cerrado de higado y bazo APSA - J Pediatr Surg.pdf",
+"10_Ecografia Bedside POCUS/XXXX - Modulo - Ecografia politrauma EFAST.pdf",
+"08_Neurologia Critica/2019 - Guia - Kochanek - TCE grave pediatrico 3a ed resumen ejecutivo - Neurosurgery.pdf"
+],
+"Abdomen a tensión": [
+"05_Hemodinamia Perfusion y Shock/2013 - Cons - Kirkpatrick - Hipertension intraabdominal y sindrome compartimental WSACS - Intensive Care Med.pdf",
+"05_Hemodinamia Perfusion y Shock/2007 - Rev - Sindrome policompartimental hacia una definicion.pdf",
+"02_Ventilacion Mecanica/2019 - Rev - Ventilation in intra-abdominal hypertension - Ann Inten Care.pdf"
+],
+"Pancreatitis": [
+"13_Nutricion Metabolismo y Endocrinologia/2018 - Guia - Abu-El-Haija - Pancreatitis aguda pediatrica NASPGHAN - J Pediatr Gastroenterol Nutr.pdf",
+"13_Nutricion Metabolismo y Endocrinologia/XXXX - Rev - ERCP en enfermedades pancreaticas ninos.pdf",
+"13_Nutricion Metabolismo y Endocrinologia/2013 - Protocolo - Nutricion enteral.pdf"
+],
+"SDRA": [
+"04_SDRA y Falla Respiratoria Aguda/2023 - Cons - PALICC-2 SDRA pediatrico consenso.pdf",
+"02_Ventilacion Mecanica/2025 - Rev -Kneyber & Rimesberger - What every paediatrician needs to know about MV - Eur J of Ped.pdf",
+"04_SDRA y Falla Respiratoria Aguda/2026 - RCT - Curley - PROSpect prono y VAFO en PARDS temprano - Lancet.pdf"
+],
+"Extubación": [
+"02_Ventilacion Mecanica/2023 - Guia - Abu-Sultaneh - Liberacion de la ventilacion mecanica pediatrica PALISI - Am J Respir Crit Care Med.pdf",
+"12_Farmacologia Sedacion y Analgesia/XXXX - Estudio - Dexametasona prevencion edema subglotico postextubacion.pdf",
+"12_Farmacologia Sedacion y Analgesia/XXXX - Meta - Corticosteroides para prevencion reintubacion.pdf"
+],
+"Crisis asmática": [
+"04_SDRA y Falla Respiratoria Aguda/2013 - Rev - Status asmaticus pediatrico.pdf",
+"04_SDRA y Falla Respiratoria Aguda/2010 - Protocolo - Status asmatico.pdf",
+"12_Farmacologia Sedacion y Analgesia/XXXX - RCT - Efectividad sulfato magnesio como tratamiento inicial.pdf"
+],
+"Cetoacidosis": [
+"13_Nutricion Metabolismo y Endocrinologia/2022 - Guia - DKA cetoacidosis diabetica 2022.pdf",
+"13_Nutricion Metabolismo y Endocrinologia/2018 - RCT - NEJM Velocidad infusion fluidos en cetoacidosis.pdf",
+"13_Nutricion Metabolismo y Endocrinologia/2018 - Rev - Metodo 2 bolsas cetoacidosis diabetica.pdf"
+],
+"TCE grave": [
+"08_Neurologia Critica/2019 - Guia - Kochanek - TCE grave pediatrico 3a ed resumen ejecutivo - Neurosurgery.pdf",
+"08_Neurologia Critica/2014 - Rev - Umbrales PPC en TCE PCCM.pdf",
+"08_Neurologia Critica/2013 - Rev - Control PaCO2 en todos los pacientes con TCE.pdf"
+],
+"Convulsiones": [
+"08_Neurologia Critica/2013 - Protocolo - Status epileptico.pdf",
+"08_Neurologia Critica/2012 - Guia - Status epileptico.pdf",
+"08_Neurologia Critica/2013 - Rev - Encefalitis aguda.pdf"
+],
+"Sodio alterado": [
+"07_Nefrologia Critica/2015 - Rev - Sterns Trastornos sodio plasmatico causas.pdf",
+"07_Nefrologia Critica/2010 - Protocolo - SIADH diabetes insipida SDR pierde sal.pdf",
+"07_Nefrologia Critica/2008 - Rev - Hipernatremia poca agua mucho sodio.pdf"
+],
+"¿Transfundo?": [
+"05_Hemodinamia Perfusion y Shock/2018 - Cons - Valentine - TAXI transfusion de globulos rojos en UCIP - Pediatr Crit Care Med.pdf",
+"05_Hemodinamia Perfusion y Shock/2026 - Guia - Kelly - BSH transfusion en fetos, neonatos y ninos - Transfus Med.pdf",
+"05_Hemodinamia Perfusion y Shock/2017 - Rev - Decision de transfusion en UCIP.pdf"
+],
+"Líquidos de mantenimiento": [
+"07_Nefrologia Critica/2018 - Guia - Feld - Liquidos IV de mantenimiento AAP - Pediatrics.pdf",
+"07_Nefrologia Critica/2014 - Meta - Fluidos IV isotonicos vs hipotonico ninos hospitalizados Pediatrics.pdf",
+"07_Nefrologia Critica/2015 - Rev - Sterns Trastornos sodio plasmatico causas.pdf"
+],
+"Sedación y delirium": [
+"12_Farmacologia Sedacion y Analgesia/2022 - Guia - Smith - PANDEM dolor sedacion bloqueo y delirium - Pediatr Crit Care Med.pdf",
+"08_Neurologia Critica/2017 - Rev - Delirium en UCIP.pdf",
+"12_Farmacologia Sedacion y Analgesia/XXXX - Rev - Minimizar tolerancia y abstinencia en criticos.pdf"
+],
+"Quemaduras": [
+"14_Reanimacion Trauma y Urgencias/2010 - Protocolo - Quemados.pdf",
+"14_Reanimacion Trauma y Urgencias/2010 - Protocolo - Algoritmo quemados.pdf",
+"05_Hemodinamia Perfusion y Shock/2008 - Rev - Sindrome compartimento orbital en quemados.pdf"
+],
+"Paro y posparo": [
+"14_Reanimacion Trauma y Urgencias/2025 - Guia - European Resuscitation Council Guidelines 2025 Paediatric Life Support.pdf",
+"14_Reanimacion Trauma y Urgencias/2019 - Guia - AHA Post-paro cardiaco pediatrico.pdf",
+"14_Reanimacion Trauma y Urgencias/XXXX - RS - Presencia familiar durante reanimacion.pdf"
+],
+"Empiema": [
+"06_Sepsis e Infecciones/2005 - Guia - BTS Infecciones pleurales en pediatria.pdf",
+"06_Sepsis e Infecciones/2005 - Rev - Terapia medica vs quirurgica para empiemas.pdf",
+"11_Procedimientos y Accesos Vasculares/2002 - RCT - Urokinasa pleural en derrames pediatricos.pdf"
+],
+"Muerte encefálica": [
+"08_Neurologia Critica/2023 - Guia - Greer - Muerte encefalica pediatrica y adulta AAN-AAP-CNS-SCCM - Neurology.pdf",
+"08_Neurologia Critica/2012 - Protocolo - Muerte encefalica.pdf",
+"08_Neurologia Critica/2017 - Rev - Cuidado final de vida y duelo en UCIP.pdf"
+]
+};
+const NOV=[
+["2018","Pancreatitis aguda en niños, guía NASPGHAN"],
+["2023","Liberación del ventilador pediátrico, guía PALISI"],
+["2023","Choque hemorrágico en trauma pediátrico (consenso) y trauma de hígado y bazo (APSA)"],
+["2013","Consenso WSACS de hipertensión intraabdominal y síndrome compartimental"],
+["2026","Surviving Sepsis Campaign niños 2026: la guía nueva de sepsis pediátrica"],
+["2024","Criterios Phoenix de sepsis y choque séptico pediátrico (JAMA)"],
+["2023","Guía de muerte encefálica pediátrica y adulta (AAN, AAP, CNS, SCCM)"],
+["2022","PANDEM, CLABSI 2022, TAXI, líquidos de mantenimiento AAP, TCE grave 3.ª ed., ELSO, ESPNIC POCUS y criterios de ingreso a UCIP"],
+["2026","PROSpect: prono y VAFO en SDRA pediátrico temprano (Lancet)"],
+["2026","Guía BSH de transfusión en fetos, neonatos y niños"],
+["2027","SPREAD PED: recursos de las UCIP en Iberolatinoamérica (LARed)"],
+["2023","Intercambio gaseoso en el pulmón, Petersson y Glenny"],
+["2026","Índice de oxigenación-distensión (ODI) vs IO en SDRA pediátrico"],
+["2026","Metaanálisis de choque séptico pediátrico y revisión de vasoactivos por vena periférica"],
+["2026","Nelson's Pediatric Antimicrobial Therapy y Pediatric Diabetes (Springer)"],
+["2025","Guías de soporte vital pediátrico del ERC y manual PALS de la AHA en español"],
+["Nueva","Carpeta 18_Gases Sanguineos con gases reales de la unidad"],
+];
+const TIP={Rev:"Revisión",Estudio:"Estudio",Estudios:"Estudio",Fis:"Fisiología",Libro:"Libro",Capitulo:"Capítulo",Guia:"Guía",Protocolo:"Protocolo",RCT:"Ensayo clínico",Cons:"Consenso",Manual:"Manual",Meta:"Metaanálisis",Metanalisis:"Metaanálisis",RS:"Revisión sistemática",Ref:"Referencia",Caso:"Caso",Modulo:"Módulo",Presentacion:"Presentación",Imagen:"Imagen",Tratado:"Libro"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fname=p=>p.split("/").pop();
+const meta=p=>{const f=fname(p),m=f.match(/^(\d{4}|XXXX)\s*-\s*(\w+)/),tema=p.includes("/")?p.split("/")[0].replace(/^\d+_/,""):"Raíz de la carpeta";
+  let y=m&&m[1]!=="XXXX"?m[1]:"",t=m?(TIP[m[2]]||""):"";const y2=f.match(/(19|20)\d{2}/);if(!y&&y2)y=y2[0];
+  if(/^Transfusion Medicine/.test(f))t="Guía";return{y,t,tema}};
+const titles={};
+const reg=a=>a.forEach(x=>{if(!titles[x[0]])titles[x[0]]=x});
+reg(K.kit);reg(K.kitm);Object.values(P).forEach(p=>p.b.forEach(b=>{if(b[2]!=="kit"){reg(b[2]);reg(b[3])}}));
+const lbl=(p,i)=>{const B=P[p].b;let w=0;for(let j=0;j<=i;j++){const b=B[j];if(b[2]==="kit"){if(j===i)return["Día 1","D"];continue}if(b[4]){if(j===i)return[b[4],b[5]];continue}w++;if(j===i)return[P[p].unit+" "+w,String(w)]}};
+let logros={};try{logros=JSON.parse(localStorage.getItem("ucip-hsj-logros")||"{}")}catch(e){}
+const HOR=k=>(k==="fellow"||k==="eco")?"Lunes a viernes, 6:00 a. m. a 1:00 p. m. Sin turnos.":k==="pediatria"?"Lunes a viernes, 6:00 a. m. a 4:00 p. m. Si eres residente de pediatría de la FUCS, además haces turnos: pide tu cuadro de turnos el primer día.":"Lunes a viernes, 6:00 a. m. a 4:00 p. m. Sin turnos.";
+let read={};try{read=JSON.parse(localStorage.getItem("ucip-hsj-leidos")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("ucip-hsj-leidos",JSON.stringify(read))}catch(e){}};
+const PUB="https://www.dropbox.com/scl/fo/i8zz2mcevvu9np795h3h6/h/",RK="?rlkey=4dz4u0cv4dogrrkgkspuxwow3&dl=0";
+const link=p=>PUB+p.split("/").map(encodeURIComponent).join("/")+RK;
+let uid=0;const card=(x,ess)=>{const p=x[0],m=meta(p),id="c"+(++uid);
+  return `<div class="it${read[p]?" read":""}${ess===2?" imp":""}" data-p="${esc(p)}"><input type="checkbox" id="${id}" ${read[p]?"checked":""} aria-label="Marcar como leído"><div>${ess===2?'<div class="impb">Imprescindible</div>':""}<h4><label for="${id}">${esc(x[1])}</label></h4>${x[2]?`<p>${esc(x[2])}</p>`:""}<div class="meta">${m.t?`<span class="tag">${esc(m.t)}</span>`:""}${m.y?`<span>${esc(m.y)}</span>`:""}<a class="ab" href="${link(p)}" target="_blank" rel="noopener">${/\.pdf$/i.test(p)?"Abrir PDF":"Abrir"}</a></div></div></div>`};
+const LO={"Antes del primer día": ["Saber con quién te reportas a las 6:00 a. m. y dónde están las bombas y las infusiones de la unidad.", "Calcular una infusión de adrenalina o noradrenalina en mcg/kg/min sin ayuda."], "Gases sanguíneos": ["Leer un gas en cuatro pasos: oxigenación, ventilación, perfusión y ácido-base.", "Distinguir lo habitual a 2.600 m de lo patológico, y explicar por qué un pH 7,42 con PaCO2 32 no es normal."], "Ventilación mecánica": ["Explicar qué hace cada perilla del ventilador y qué número mirar después de moverla.", "Reconocer en las curvas una asincronía y un atrapamiento aéreo."], "Choque y vasoactivos": ["Reconocer el choque antes de la hipotensión y clasificarlo por su mecanismo.", "Defender cuándo iniciar un vasoactivo temprano, por vena periférica, en vez de otro bolo."], "Monitoría hemodinámica": ["Decir qué tan confiable es cada número del monitor y qué lo engaña.", "Explicar por qué la PVC sola no predice la respuesta a líquidos y qué usar en su lugar."], "Respiratorio en la práctica": ["Formular el oxígeno con una meta de saturación, como un medicamento.", "Manejar una bronquiolitis sin broncodilatadores, esteroides ni radiografías de rutina."], "Sepsis e infecciones en UCIP": ["Aplicar los criterios Phoenix para decir si hay sepsis o choque séptico.", "Escoger el antibiótico empírico según el foco y ajustarlo o suspenderlo con los cultivos."], "Neurocrítico, líquidos y metabólico": ["Formular líquidos de mantenimiento isotónicos sabiendo a quién no aplica la guía.", "Iniciar el manejo de la hipertensión endocraneana y del estado epiléptico en los primeros minutos."], "Dolor, sangre, ética y final de vida": ["Medir el dolor y la sedación con una escala antes de cambiar una infusión.", "Decidir no transfundir cuando la hemoglobina está por encima del umbral y el niño está estable."], "Gases sanguíneos, nivel avanzado": ["Explicar una acidosis con el método de Stewart y la diferencia de iones fuertes.", "Calcular el shunt y la diferencia alvéolo-arterial e interpretas su cambio a 2.600 m."], "Ventilación mecánica, nivel avanzado": ["Calcular la presión de distensión y el poder mecánico y usarlos para ajustar.", "Explicar cuándo sirve la presión esofágica y qué cambia en el ajuste."], "Choque y vasoactivos, nivel avanzado": ["Escoger el vasoactivo según el fenotipo de choque: vasopléjico, cardiogénico o mixto.", "Explicar cómo el vasopresor recluta el volumen no estresado."], "Monitoría hemodinámica, nivel avanzado": ["Interpretar índices dinámicos y termodilución, y sus límites en niños.", "Usar el gap venoarterial de CO2 junto con la SvcO2 para juzgar el flujo."], "Ventilación mecánica y SDRA": ["Clasificar el SDRA pediátrico con PALICC-2 usando IO o ISO.", "Ventilar con volumen corriente y presión de distensión protectores."], "Procedimientos y monitoría": ["Planear un catéter central guiado por ecografía: sitio, técnica y complicaciones.", "Tener listo el plan A, B y C de una vía aérea difícil antes de necesitarlo."], "Riñón, electrolitos y ácido-base": ["Integrar gases e ionograma en una sola interpretación.", "Corregir el sodio y el potasio sin pasarte de la velocidad segura."], "Calidad, pronóstico y ética": ["Aplicar PODIUM para definir disfunción orgánica.", "Conducir una conversación de consentimiento informado con la familia."], "Vía aérea y ventilación del paciente neurológico": ["Intubar a un paciente con hipertensión endocraneana sin subir la PIC.", "Ajustar la PaCO2 a la meta del paciente neurológico y evitar la hiperventilación profiláctica."], "Presión intracraneal y perfusión cerebral": ["Calcular la presión de perfusión cerebral y defender su meta según la edad.", "Aplicar el primer escalón del algoritmo de TCE grave: cabeza, sedación, salino hipertónico."], "Estado epiléptico": ["Aplicar el protocolo minuto a minuto, de la benzodiacepina a la infusión.", "Reconocer cuándo pedir un EEG por sospecha de estado no convulsivo."], "Infección e inflamación del SNC": ["Iniciar el tratamiento empírico de meningitis y encefalitis sin esperar la punción.", "Sospechar una encefalitis autoinmune y saber qué estudiar."], "Agua y sodio en el paciente neurológico": ["Diferenciar SIADH, diabetes insípida y pérdida cerebral de sal con la volemia y la orina.", "Corregir una hiponatremia sintomática de forma segura."], "Después del paro: neuroprotección": ["Aplicar las metas de las primeras 72 horas: temperatura, oxígeno y presión.", "Explicar por qué evitar la fiebre importa más que la temperatura objetivo."], "Muerte encefálica, delirium y pronóstico": ["Verificar los prerrequisitos y el examen de muerte encefálica según la guía de 2023.", "Tamizar delirium con una escala validada y proponer medidas sin fármacos."], "Neuromonitoría a la cabecera": ["Medir la vaina del nervio óptico y leer un Doppler transcraneal básico.", "Cuidar a un niño recién operado de cráneo y reconocer las complicaciones tempranas."], "Fisiología perioperatoria y líquidos": ["Formular líquidos en el posoperatorio sin hiponatremia ni sobrecarga.", "Vigilar el balance hídrico como un signo vital."], "Monitoría y accesos": ["Escoger el acceso vascular adecuado para cada paciente y ponerlo guiado por ecografía.", "Leer la curva arterial y reconocer cuándo miente."], "Hipertensión intraabdominal y síndrome compartimental": ["Medir la presión intraabdominal por vía vesical con la técnica correcta.", "Reconocer el síndrome compartimental y saber cuándo pedir la descompresión."], "Trauma pediátrico": ["Aplicar el orden xABCDE priorizando el control de la hemorragia.", "Reanimar con sangre y no con cristaloides, y saber cuándo usar ácido tranexámico."], "Sepsis quirúrgica e infecciones asociadas a la atención": ["Aplicar el paquete de prevención en cada catéter central que tocas.", "Identificar el foco quirúrgico que necesita control de fuente."], "Tórax: empiema y drenajes": ["Leer la trampa de agua y decidir si el drenaje funciona.", "Discutir con argumentos cuándo lisar y cuándo operar un empiema."], "Analgesia, vía aérea y extubación": ["Hacer una prueba de ventilación espontánea y decidir si el niño está listo para extubar.", "Prevenir el estridor posextubación y planear el soporte después del tubo."], "Pancreatitis, intestino y nutrición": ["Diagnosticar pancreatitis con 2 de 3 criterios y reanimar en las primeras 24 horas.", "Iniciar la nutrición enteral temprana y saber cuándo no basta."], "Fisiología respiratoria": ["Explicar la mecánica respiratoria del niño: distensibilidad, resistencia y constante de tiempo.", "Relacionar ventilación y perfusión con la PaO2 y la PaCO2 que ves."], "SDRA: ensayos y consensos": ["Resumir ARMA, el estudio de presión de distensión, PALICC-2 y PROSpect, y sus críticas.", "Defender con evidencia el ajuste del ventilador de un paciente con SDRA."], "Alto flujo, VNI y alta frecuencia": ["Escoger entre alto flujo, CPAP y VNI y definir cuándo fracasan.", "Explicar cuándo considerar alta frecuencia y qué dicen los ensayos."], "Corazón, ventrículo derecho y soporte mecánico": ["Explicar lo que la presión positiva le hace al ventrículo derecho.", "Reconocer cuándo consultar por ECMO."], "Riñón y terapia de reemplazo renal": ["Clasificar la lesión renal aguda y la sobrecarga de líquidos.", "Definir cuándo iniciar terapia de reemplazo renal y cómo anticoagular el circuito."], "Neurocrítico y sedación": ["Integrar PIC, PPC y sedación en un plan para el TCE grave.", "Aplicar PANDEM: sedación mínima, escalas y prevención del delirium."], "La altura": ["Explicar la fisiología de la hipoxia hipobárica y la adaptación del niño en Bogotá.", "Ajustar metas de saturación y de PaCO2 a la altitud."], "Disfunción orgánica, pronóstico e investigación": ["Calcular PIM3 y PODIUM y explicar sus límites.", "Plantear una pregunta de investigación a partir de un caso de la ronda."], "Fundamentos y equipo": ["Ajustar ganancia, profundidad y transductor para cada ventana.", "Explicar qué preguntas responde el POCUS y cuáles no."], "Pulmón y vía aérea": ["Reconocer deslizamiento pleural, líneas B, consolidación y derrame.", "Confirmar la intubación y descartar un neumotórax con ecografía."], "Corazón y volemia": ["Valorar de forma cualitativa la función ventricular y el derrame pericárdico.", "Usar la vena cava y otros signos con prudencia para decidir sobre líquidos."], "Procedimientos ecoguiados": ["Poner un catéter central en eje corto y largo con la aguja a la vista.", "Guiar una toracentesis o una paracentesis con ecografía."], "Trauma y neuro": ["Hacer un EFAST completo y saber qué no descarta.", "Medir la vaina del nervio óptico e interpretas un Doppler transcraneal básico."]};
+const MM=[["El bolo no es el tratamiento del choque", "Si el niño necesita líquido, lo recibe, pero no en bolo. Si el choque persiste, vasoactivo temprano, también por vena periférica.", ["05_Hemodinamia Perfusion y Shock/2011 - RCT - FEAST Mortalidad bolo fluido ninos africanos NEJM.pdf", "FEAST"], ["05_Hemodinamia Perfusion y Shock/2026 - RS - Seguridad vasoactivos perifericos pediatria.pdf", "vasoactivos periféricos"]], ["Transfundir menos", "En el niño estable, la hemoglobina por encima del umbral no se transfunde.", ["05_Hemodinamia Perfusion y Shock/2018 - Cons - Valentine - TAXI transfusion de globulos rojos en UCIP - Pediatr Crit Care Med.pdf", "TAXI"]], ["Sedar menos", "Medir el dolor y la sedación antes de subir una infusión. El niño cómodo y despierto se extuba antes y hace menos delirium.", ["12_Farmacologia Sedacion y Analgesia/2022 - Guia - Smith - PANDEM dolor sedacion bloqueo y delirium - Pediatr Crit Care Med.pdf", "PANDEM"]], ["El oxígeno es un medicamento", "Se formula con una meta de saturación y se retira cuando ya no hace falta.", ["03_Soporte Respiratorio No Invasivo y Alto Flujo/2022 - Rev - Oxigeno como medicamento Medina.pdf", "el oxígeno como medicamento"]], ["Menos exámenes y menos días de soporte", "Pedir solo lo que cambia la conducta, y buscar cada día si el soporte se puede retirar.", ["17_Miscelanea/2018 - Rev - Gonzalez de Molina - Recomendaciones de no hacer en el paciente critico - Med Intensiva.pdf", "recomendaciones de «no hacer»"], ["02_Ventilacion Mecanica/2023 - Guia - Abu-Sultaneh - Liberacion de la ventilacion mecanica pediatrica PALISI - Am J Respir Crit Care Med.pdf", "liberación del ventilador"]], ["Más familia", "La familia al lado de la cama, también en la ronda y en la reanimación.", ["14_Reanimacion Trauma y Urgencias/XXXX - RS - Presencia familiar durante reanimacion.pdf", "presencia familiar"]]];
+const IMP={"Antes del primer día": "Dosis, diluciones e infusiones del paciente crítico", "Gases sanguíneos": "Gasimetría en la altura", "Ventilación mecánica": "Lo que todo pediatra debe saber de ventilación mecánica", "Choque y vasoactivos": "Surviving Sepsis Campaign niños 2026", "Monitoría hemodinámica": "Precarga y respuesta a fluidos", "Respiratorio en la práctica": "El oxígeno como medicamento", "Sepsis e infecciones en UCIP": "Phoenix: la nueva definición de sepsis en niños", "Neurocrítico, líquidos y metabólico": "Líquidos de mantenimiento, guía AAP", "Dolor, sangre, ética y final de vida": "Recomendaciones de \"no hacer\" en el paciente crítico", "Gases sanguíneos, nivel avanzado": "Método de Stewart", "Ventilación mecánica, nivel avanzado": "Marini: conceptos para una ventilación más segura", "Choque y vasoactivos, nivel avanzado": "De Backer 2010: dopamina vs norepinefrina", "Monitoría hemodinámica, nivel avanzado": "Monitorización hemodinámica funcional", "Ventilación mecánica y SDRA": "PALICC-2, consenso de SDRA pediátrico", "Procedimientos y monitoría": "Catéter central guiado por ecografía", "Riñón, electrolitos y ácido-base": "Ácido-base y electrolitos integrados, NEJM", "Calidad, pronóstico y ética": "PODIUM: disfunción orgánica pediátrica", "Vía aérea y ventilación del paciente neurológico": "Intubación con ketamina", "Presión intracraneal y perfusión cerebral": "Guía de TCE grave pediátrico, 3.ª edición", "Estado epiléptico": "Protocolo de estado epiléptico", "Infección e inflamación del SNC": "Encefalitis aguda", "Agua y sodio en el paciente neurológico": "Síndrome de antidiuresis inapropiada", "Después del paro: neuroprotección": "Cuidado posparo cardiaco pediátrico, AHA", "Muerte encefálica, delirium y pronóstico": "Muerte encefálica, guía 2023", "Neuromonitoría a la cabecera": "Neuroecografía en el paciente crítico", "Fisiología perioperatoria y líquidos": "Líquidos de mantenimiento, guía AAP", "Monitoría y accesos": "Catéter central guiado por ecografía", "Hipertensión intraabdominal y síndrome compartimental": "Consenso WSACS 2013", "Trauma pediátrico": "Choque hemorrágico en trauma pediátrico, consenso 2023", "Sepsis quirúrgica e infecciones asociadas a la atención": "Prevenir la bacteriemia asociada a catéter, 2022", "Tórax: empiema y drenajes": "BTS: infección pleural en niños", "Analgesia, vía aérea y extubación": "Liberación del ventilador, guía PALISI 2023", "Pancreatitis, intestino y nutrición": "Pancreatitis aguda en niños, guía NASPGHAN", "Fisiología respiratoria": "Mecánica respiratoria en niños", "SDRA: ensayos y consensos": "PALICC-2, consenso de SDRA pediátrico", "Alto flujo, VNI y alta frecuencia": "Milesi: ¿el alto flujo es CPAP en lactantes?", "Corazón, ventrículo derecho y soporte mecánico": "Interacciones cardiopulmonares", "Riñón y terapia de reemplazo renal": "Cuándo iniciar terapia de reemplazo renal", "Neurocrítico y sedación": "Guía de TCE grave pediátrico, 3.ª edición", "La altura": "West: PaO2 en la altura", "Disfunción orgánica, pronóstico e investigación": "PODIUM: disfunción orgánica pediátrica", "Fundamentos y equipo": "Guía ESPNIC de POCUS en UCIN y UCIP", "Pulmón y vía aérea": "Ecografía pulmonar", "Corazón y volemia": "Ecocardiografía focalizada en UCIP", "Procedimientos ecoguiados": "Catéter central guiado por ecografía", "Trauma y neuro": "Ecografía EFAST en politrauma"};
+const blockItems=b=>{const [e,m]=b[2]==="kit"?[K.kit,K.kitm]:[b[2],b[3]];const t=IMP[b[0]],i=e.findIndex(x=>x[1]===t);return[i>0?[e[i],...e.slice(0,i),...e.slice(i+1)]:e,m]};
+const impOf=b=>blockItems(b)[0][0];
+let cur="pediatria";
+const ess=()=>{const s=new Set();P[cur].b.forEach(b=>s.add(impOf(b)[0]));return[...s]};
+function stats(){const e=ess(),n=e.filter(p=>read[p]).length;
+  document.getElementById("cnt").textContent=n+"/"+e.length;document.getElementById("bar").style.width=(e.length?n/e.length*100:0)+"%";
+  document.querySelectorAll(".st").forEach((s,i)=>{const it=blockItems(P[cur].b[i])[0],k=it.filter(x=>read[x[0]]).length,pc=it.length?Math.round(k/it.length*100):0;
+    s.querySelector(".dot").style.setProperty("--p",pc);s.classList.toggle("done",pc===100);s.setAttribute("aria-label",P[cur].b[i][0]+": "+k+" de "+it.length+" leídas")})}
+function render(){const p=P[cur];
+  document.getElementById("lead").textContent=p.lead;document.getElementById("hor").textContent=HOR(cur);
+  document.getElementById("prog").innerHTML=Object.entries(P).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${esc(v.lab)}</button>`).join("");
+  document.getElementById("line").innerHTML=p.b.map((b,i)=>`<button type="button" class="st" data-i="${i}"><span class="dot" data-n="${lbl(cur,i)[1]}" style="--p:0"></span><small>${esc(b[0])}</small></button>`).join("");
+  document.getElementById("objt").textContent="Lo que se espera que aprendas como "+p.who;
+  document.getElementById("obj").innerHTML=p.obj.map(o=>`<li>${esc(o)}</li>`).join("");
+  document.getElementById("objsrc").textContent=p.src;
+  document.getElementById("blocks").innerHTML=p.b.map((b,i)=>{const [e,m]=blockItems(b);
+    return `<section class="band block${b[6]?" nuc":""}" id="b${i}"><div class="wrap"><div class="bh"><div class="num">${lbl(cur,i)[1]}</div><div>${b[6]?'<div class="nl">Núcleo de la UCIP</div>':""}<h2>${esc(b[0])}</h2><p>${esc(b[1])}</p></div><div class="bp">${esc(lbl(cur,i)[0])}</div></div>${LO[b[0]]?`<div class="lo"><h3>Al terminar esta estación puedes:</h3><ul>${LO[b[0]].map((t,k)=>{const key=b[0]+"|"+k,id="lo"+(++uid);return `<li class="${logros[key]?"ok":""}"><input type="checkbox" id="${id}" data-lo="${esc(key)}" ${logros[key]?"checked":""}><label for="${id}">${esc(t)}</label></li>`}).join("")}</ul></div>`:""}<div class="items">${e.map((x,j)=>card(x,j===0?2:1)).join("")}</div>${m.length?`<details class="more"><summary>Si quieres más (${m.length})</summary><div class="items">${m.map(x=>card(x,0)).join("")}</div></details>`:""}</div></section>`}).join("");
+  stats();marcaHoy();cierre()}
+function semana(){let v="";try{v=localStorage.getItem("ucip-hsj-ini")||""}catch(e){}if(!v)return -1;const d=Math.floor((Date.now()-new Date(v+"T00:00:00"))/864e5);if(d<0)return -1;
+  const B=P[cur].b;if(d<1){const k=B.findIndex(b=>b[2]==="kit");if(k>=0)return k}
+  const w=Math.floor(d/7)+1;let last=-1;for(let i=0;i<B.length;i++){const l=lbl(cur,i);if(l[0].startsWith(P[cur].unit+" ")){last=i;if(+l[1]===w)return i}}return last}
+function marcaHoy(){const i=semana(),btn=document.getElementById("hoy");document.querySelectorAll(".st").forEach((s,j)=>s.classList.toggle("now",j===i));document.querySelectorAll(".nowb").forEach(n=>n.remove());
+  const mid=document.getElementById("mid");mid.hidden=true;
+  if(i<0){btn.hidden=true;return}btn.hidden=false;
+  {const B=P[cur].b,wk=B.map((b,j)=>j).filter(j=>lbl(cur,j)[0].startsWith(P[cur].unit+" ")),pos=wk.indexOf(i);if(wk.length>1&&pos>=Math.floor(wk.length/2)){mid.hidden=false;mid.innerHTML=pos===wk.length-1?'Última estación: <a href="#cierre">haz tu cierre de rotación</a>.':'Vas por la mitad de tu rotación: <a href="#cierre">revisa tus logros y lo que te falta</a>.'}}const h=document.querySelector("#b"+i+" h2");if(h)h.insertAdjacentHTML("beforeend",'<span class="nowb">Esta semana</span>')}
+function cierre(){if(typeof pr==="undefined"||typeof qa==="undefined")return;const e=ess(),n=e.filter(p=>read[p]).length;let lt=0,lk=0;P[cur].b.forEach(b=>{const L=LO[b[0]];if(L)L.forEach((t,k)=>{lt++;if(logros[b[0]+"|"+k])lk++})});
+  const pt=Object.values(pr).reduce((a,b)=>a+b,0),qn=Object.keys(qa).length,qk=Object.entries(qa).filter(([i,a])=>QZ[i][3]===a).length;
+  document.getElementById("cstat").innerHTML=`<li><b>${n}/${e.length}</b>lecturas imprescindibles</li><li><b>${lk}/${lt}</b>logros que marcaste</li><li><b>${pt}</b>procedimientos registrados</li><li><b>${qk}/${qn}</b>preguntas acertadas de las que respondiste</li>`;
+  const r=k=>{try{return localStorage.getItem("ucip-hsj-"+k)||""}catch(e){return""}};["r1","r2","r3"].forEach(k=>{const el=document.getElementById(k);if(el&&!el.value)el.value=r(k)})}
+function resumen(){const p=P[cur],e=ess();let ini="";try{ini=localStorage.getItem("ucip-hsj-ini")||""}catch(e){}
+  const L=[];P[cur].b.forEach(b=>{const X=LO[b[0]];if(X)X.forEach((t,k)=>{if(logros[b[0]+"|"+k])L.push("- "+t)})});
+  const pro=PROC.filter(x=>pr[x]).map(x=>"- "+x+": "+pr[x]);
+  return ["Resumen de rotación UCIP, Hospital de San José","Programa: "+p.lab+(ini?" · Inicio: "+ini:""),"","Lecturas imprescindibles: "+e.filter(x=>read[x]).length+" de "+e.length,"","Lo que logro hacer:",...(L.length?L:["- (sin marcar)"]),"","Procedimientos:",...(pro.length?pro:["- (sin registrar)"]),"","¿Qué aprendí?",document.getElementById("r1").value||"-","","¿Qué me faltó?",document.getElementById("r2").value||"-","","¿Qué cambiaría de la rotación?",document.getElementById("r3").value||"-"].join("\n")}
+function finder(k){document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===k));
+  document.getElementById("fres").innerHTML=FIND[k].map(p=>card(titles[p]||[p,fname(p).replace(/^(\d{4}|XXXX) - \w+ - /,"").replace(/\.[^.]+$/,"")],1)).join("")}
+document.getElementById("chips").innerHTML=Object.keys(FIND).map(k=>`<button type="button" class="chip" data-k="${esc(k)}" aria-pressed="false">${esc(k)}</button>`).join("");
+{const pub=Object.values(titles).map(x=>{const m=fname(x[0]).match(/^(\d{4}) - /);return m?{y:+m[1],x}:null}).filter(o=>o&&o.y>=2023&&!/\.(png|jpg|html)$/i.test(o.x[0])).sort((a,b)=>b.y-a.y||a.x[1].localeCompare(b.x[1],"es")).slice(0,14);
+document.getElementById("nov").innerHTML=pub.map(o=>`<li><b>${o.y}</b><a href="${link(o.x[0])}" target="_blank" rel="noopener">${esc(o.x[1])}</a></li>`).join("")}
+let pr={};try{pr=JSON.parse(localStorage.getItem("ucip-hsj-proc")||"{}")}catch(e){}
+function procs(){document.getElementById("proc").innerHTML=PROC.map((p,i)=>`<li><span>${esc(p)}</span><span class="ctr"><button type="button" data-pd="${i}" aria-label="Restar ${esc(p)}">−</button><b>${pr[p]||0}</b><button type="button" data-pi="${i}" aria-label="Sumar ${esc(p)}">+</button></span></li>`).join("")}
+let qa={};
+function quiz(){document.getElementById("qz").innerHTML=QZ.map((q,i)=>`<div class="q" data-q="${i}"><h4>${esc(q[0])}</h4><p class="qq">${esc(q[1])}</p>${q[2].map((o,j)=>`<button type="button" class="op${qa[i]!==undefined?(j===q[3]?" ok":(j===qa[i]?" no":"")):""}" data-o="${j}">${esc(o)}</button>`).join("")}${qa[i]!==undefined?`<div class="ex">${esc(q[4])}</div>`:""}</div>`).join("");
+  const n=Object.keys(qa).length,k=Object.entries(qa).filter(([i,a])=>QZ[i][3]===a).length;document.getElementById("qs").textContent=n?`Llevas ${k} de ${n} correctas.`:""}
+const toast=t=>{const el=document.getElementById("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove("on"),1800)};
+document.addEventListener("click",ev=>{const t=ev.target;
+  const pb=t.closest("#prog button");if(pb){cur=pb.dataset.k;try{localStorage.setItem("ucip-hsj-prog",cur)}catch(e){}history.replaceState(null,"","#"+cur);render();return}
+  const st=t.closest(".st");if(st){document.getElementById("b"+st.dataset.i).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});return}
+  const pi=t.closest("[data-pi]"),pd=t.closest("[data-pd]");if(pi||pd){const p=PROC[(pi||pd).dataset[pi?"pi":"pd"]];pr[p]=Math.max(0,(pr[p]||0)+(pi?1:-1));try{localStorage.setItem("ucip-hsj-proc",JSON.stringify(pr))}catch(e){}procs();cierre();return}
+  const op=t.closest(".op");if(op){const i=+op.closest(".q").dataset.q;if(qa[i]===undefined){qa[i]=+op.dataset.o;quiz();cierre()}return}
+  if(t.id==="copres"){const tx=resumen();navigator.clipboard.writeText(tx).then(()=>toast("Resumen copiado"),()=>toast("No se pudo copiar"));return}
+  if(t.id==="hoy"){const i=semana();if(i>=0)document.getElementById("b"+i).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});return}
+  const ch=t.closest(".chip");if(ch){finder(ch.dataset.k);return}
+  const cp=t.closest(".cp");if(cp){navigator.clipboard.writeText(cp.dataset.n).then(()=>toast("Nombre copiado: búscalo en la carpeta"),()=>toast(cp.dataset.n));}});
+document.addEventListener("change",ev=>{const cb=ev.target;if(cb.dataset&&cb.dataset.lo!==undefined){const k=cb.dataset.lo;if(cb.checked)logros[k]=1;else delete logros[k];try{localStorage.setItem("ucip-hsj-logros",JSON.stringify(logros))}catch(e){}cb.closest("li").classList.toggle("ok",cb.checked);cierre();return}if(cb.id==="ini"){try{localStorage.setItem("ucip-hsj-ini",cb.value)}catch(e){}marcaHoy();return}if(cb.type!=="checkbox")return;const it=cb.closest(".it"),p=it.dataset.p;
+  if(cb.checked)read[p]=1;else delete read[p];save();
+  document.querySelectorAll(".it").forEach(n=>{if(n.dataset.p===p){n.classList.toggle("read",cb.checked);n.querySelector("input").checked=cb.checked}});stats()});
+const h=location.hash.slice(1);let saved="";try{saved=localStorage.getItem("ucip-hsj-prog")||""}catch(e){}
+cur=P[h]?h:(P[saved]?saved:"pediatria");
+try{document.getElementById("ini").value=localStorage.getItem("ucip-hsj-ini")||""}catch(e){}
+if(window.matchMedia&&matchMedia("(max-width:720px)").matches)document.getElementById("objd").removeAttribute("open");
+document.getElementById("mml").innerHTML=MM.map(x=>`<li><div><b>${esc(x[0])}</b><span>${esc(x[1])} Lee: ${x.slice(2).map(l=>`<a href="${link(l[0])}" target="_blank" rel="noopener">${esc(l[1])}</a>`).join(" y ")}.</span></div></li>`).join("");
+document.addEventListener("input",ev=>{const t=ev.target;if(/^r[123]$/.test(t.id)){try{localStorage.setItem("ucip-hsj-"+t.id,t.value)}catch(e){}}});
+render();finder("Choque séptico");procs();quiz();cierre();
+addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(P[k]&&k!==cur){cur=k;render()}});
+}
+</script>
+</body>
+</html>
