@@ -1,6 +1,7 @@
 # Rotación UCI Pediátrica · Hospital de San José
 
 Página de la ruta de lectura para residentes y fellows que rotan por la UCIP.
+Publicada en https://rotacionucip.pages.dev/
 Es un sitio estático: un solo `index.html` con sus imágenes. No necesita servidor ni base de datos.
 
 ## Contenido
